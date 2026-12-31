@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="d3">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -191,6 +191,46 @@ summary:focus-visible{outline:4px solid var(--sol);outline-offset:3px}details p{
 .pl .volta{color:var(--ink)}.pl label input{display:block;width:100%;margin-top:6px;min-height:50px;padding:10px 14px;font-size:17px;font-weight:400;font-family:inherit;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:12px}.pl label input:focus-visible{outline:4px solid var(--azul);outline-offset:2px}#plg{margin:12px 0}#plg:empty{margin:6px 0}.pl .alt[aria-pressed=true]{background:var(--ink);color:#fff}.pd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.pd button{min-height:48px;border:2px solid var(--ink);border-radius:12px;background:#fff;font-weight:700}.pd [aria-pressed=true]{background:var(--ink);color:#fff}@media(min-width:560px){.pd{grid-template-columns:repeat(7,1fr)}}.cc{list-style:none;padding:0;margin:0 0 14px}.cc li{padding:10px 0}.cc b{display:block}
 .tf{list-style:none;margin:14px 0 4px;padding:0}.tf>li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1.5px solid #ece3c6}.tf .bo{width:34px;height:34px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center;font:800 16px/1 Rubik,sans-serif}.tf .ok .bo{background:var(--ink);color:#fff}.tf b{display:block;line-height:1.3}.tf small{font-size:15px;display:block;margin-top:2px}.tf .go{margin-top:12px}.tf .row{margin-top:12px}.tf .row .go{margin-top:0}
 .sm{list-style:none;margin:10px 0 14px;padding:0}.sm>li{padding:12px 0;border-top:1.5px solid #ece3c6}.sm>li.h{border-left:5px solid var(--sol);padding-left:12px}.sm ul{list-style:none;padding:0;margin:4px 0 0}.sm b,.sm span{display:block}
+</style>
+<style>
+/* chama: sequência de dias */
+.seq .tp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:center}.seq .fl{width:76px}.seq h3{font-size:19px;line-height:1.2}.seq h3 b{display:block;font:800 46px/1 Rubik,sans-serif}
+.seq .tp p{margin-top:6px;font-size:16px;line-height:1.4}.seq details{margin-top:14px;border-bottom:0!important}.seq summary{font-size:16px;min-height:48px;padding:8px 0}.seq details p{padding-bottom:6px;font-size:16px}
+.fl{display:block;height:auto;overflow:visible}.fl g{transform-origin:32px 76px}.fl.on .a{animation:fa 1.5s ease-in-out infinite}.fl.on .b{animation:fb 1.1s ease-in-out infinite}.fl.on .c{animation:fa .8s ease-in-out infinite}
+.fl.ac{animation:nasce .7s cubic-bezier(.2,1.5,.4,1) both;transform-origin:50% 95%}.fl .s{opacity:0}.fl.ac .s{animation:sobe 1.1s ease-out .35s 3}.fl.ac .s+.s{animation-delay:.6s}.fl.ac .s+.s+.s{animation-delay:.85s}
+@keyframes fa{0%,100%{transform:scale(1) skewX(0)}30%{transform:scale(.96,1.05) skewX(-3deg)}65%{transform:scale(1.03,.97) skewX(3deg)}}
+@keyframes fb{0%,100%{transform:scale(1)}40%{transform:scale(.92,1.12) skewX(4deg)}75%{transform:scale(1.06,.94) skewX(-3deg)}}
+@keyframes nasce{from{transform:scale(.2);opacity:.2}to{transform:none;opacity:1}}
+@keyframes sobe{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-34px)}}
+.seq .dias{margin:18px 0 12px}.seq .dias i{display:grid;place-items:center;position:relative}.seq .dias .f i{background:#fff3c4;border-color:var(--ink)}.seq .dias .fl{width:56%}.seq .dias .o i{border-color:#d8cfb2}.seq .dias .h:not(.f) i{border-style:dashed;border-color:var(--azul)}
+.mt{display:block;height:14px;border-radius:9px;background:#ece5cf;overflow:hidden;margin:4px 0 6px}.mt i{display:block;height:100%;border-radius:9px;background:#f0641e}.mt.z i{background:var(--azul)}
+.fch{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:#fff3c4;border-radius:16px;padding:16px 18px;margin:0 0 18px}.fch .fl{width:64px}.fch strong{display:block;font:800 22px/1.2 Rubik,sans-serif;margin-bottom:3px}
+/* botões com profundidade */
+.d3 .go,.d3 .alt,.d3 .op button,.d3 .let button,.d3 .ars button,.d3 .pd button,.d3 .rlk,.d3 .ouvir,.d3 .cart button{--b:#112a96;--h:5px;position:relative;box-shadow:0 var(--h) 0 var(--b),0 calc(var(--h) + 5px) 10px #1b160826;transition:transform .08s,box-shadow .08s}
+.d3 .go{background:linear-gradient(#2c50ea,var(--azul) 55%)}.d3 .prox .go{background:linear-gradient(#ffe06a,var(--sol) 55%);--b:#b98a00}
+.d3 .alt,.d3 .ars button,.d3 .pd button,.d3 .rlk,.d3 .let button{--b:var(--ink);--h:4px}.d3 .op button{--b:#cfc7ab;--h:4px}.d3 .ouvir{--b:#a9bafa;--h:4px}.d3 .cart button{--b:var(--ink);--h:3px}
+.d3 .op button[aria-pressed=true]{--b:var(--ink)}.d3 .op .ok{--b:var(--azul)!important}.d3 .op .no{--b:var(--tom)!important}.d3 .let .ok{--b:#112a96}.d3 .let .no{--b:#7d1d06}
+.d3 :is(.go,.alt,.op button,.let button,.ars button,.pd button,.rlk,.ouvir,.cart button):active:not(:disabled),.d3 :is(.alt,.ars button,.pd button,.let button,.cart button)[aria-pressed=true]{transform:translateY(calc(var(--h) - 1px));box-shadow:0 1px 0 var(--b)}
+.d3 .row{gap:16px 12px}.d3 .op{gap:14px}.d3 .ars,.d3 .pd{gap:14px 10px}.d3 .op,.d3 .let,.d3 .ars,.d3 .pd{padding-bottom:5px}
+.d3{--lado:#d8cba0;--chao:#d79d00}.d3 .claro{--lado:#d9cc9f;--chao:#ece2c2}
+/* painéis: lateral do bloco + sombra no chão. Não afundam, porque não são botões */
+.d3 .card,.d3 .tr.a,.d3 .claro .card,.d3 .claro .uni li:not(.p),.d3 .uni li:not(.p){box-shadow:0 9px 0 var(--lado),0 16px 0 -1px var(--chao);border:0}.d3 .claro .card,.d3 .claro .uni li:not(.p){box-shadow:0 0 0 1.5px #e3d8b2,0 9px 0 1.5px var(--lado),0 17px 0 var(--chao)}
+.d3 .prox{box-shadow:0 9px 0 #112a96,0 17px 0 var(--chao)}.d3 .tr.b{box-shadow:0 9px 0 #112a96,0 16px 0 -1px var(--chao)}
+.d3 .fch,.d3 .tente,.d3 .ex{box-shadow:0 6px 0 #e3cf85;margin-bottom:24px}.d3 .fb{box-shadow:0 6px 0 #b3c2f5;margin-bottom:22px}.d3 .fb.x{box-shadow:0 6px 0 #f0b9a7}.d3 .rtot{box-shadow:0 6px 0 #b3c2f5;margin-bottom:22px}
+.d3 .crono{box-shadow:0 5px 0 #000}.d3 .cneta{box-shadow:0 5px 0 var(--ink);margin-bottom:16px}
+.d3 .painel{gap:36px 22px}.d3 .duas{gap:34px 18px}.d3 .uni{gap:28px}.d3 .sim .card,.d3 .red .card{margin-bottom:32px}.d3 .claro .card{margin-bottom:34px}.d3 .prox{margin-bottom:30px}.d3 main{padding-bottom:60px}.d3 #mais .chama{margin-top:36px;box-shadow:0 5px 0 var(--ink)}.d3 #mais .chama:active{box-shadow:0 1px 0 var(--ink);transform:translateY(4px)}
+.d3 .seq .dias .f i{box-shadow:0 3px 0 var(--ink)}.d3 .mt{box-shadow:inset 0 3px 0 #d8cfb2}.d3 .mt i{box-shadow:inset 0 4px 0 #ffffff59}
+/* menu de baixo: teclas */
+.d3 #nav{border-top:3px solid #3a321c}.d3 #nav div{gap:8px;padding:9px 10px 13px}@media(max-width:420px){.d3 #nav div{gap:6px;padding-inline:8px}.d3 #nav button{font-size:14px}}
+.d3 #nav button{min-height:56px;border:0;border-radius:13px;background:#3b3420;box-shadow:0 5px 0 #000,inset 0 1.5px 0 #6a5f3f;transition:transform .08s,box-shadow .08s}
+.d3 #nav button:active,.d3 #nav button[aria-current=page]{transform:translateY(4px);box-shadow:0 1px 0 #000}.d3 #nav button[aria-current=page]{background:var(--sol);color:var(--ink)}.d3 #nav button:focus-visible{outline-offset:-4px}.d3 #nav [aria-current=page]:focus-visible{outline-color:var(--azul)}
+.d3 body:has(#nav:not([hidden])) .nota{padding-bottom:116px}.d3 #aviso{bottom:104px}
+/* voltar */
+.d3 .volta{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:6px 16px;min-height:46px;margin-bottom:20px;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}.d3 .volta:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+/* faculdade */
+.d3 .vale details{background:#fff;color:var(--ink);border:0!important;border-radius:16px;padding:0 18px;margin-bottom:20px;box-shadow:0 7px 0 #a9b8f3,0 13px 0 -1px #112a96;transition:transform .08s,box-shadow .08s}.d3 .vale details:has(>summary:active){transform:translateY(5px);box-shadow:0 2px 0 #a9b8f3,0 7px 0 -1px #112a96}
+.d3 .vale details a{color:var(--azul)}.d3 .vale summary{min-height:60px}.d3 .vale summary::after{color:var(--azul)}.d3 .vale details[open]{padding-bottom:6px}
+.d3 .sal i{height:22px;border-radius:7px;background:#b9c7fa;box-shadow:0 6px 0 #7389e0,0 11px 0 -1px #112a96;margin:8px 0 14px}.d3 .sal .m i{background:var(--sol);box-shadow:0 6px 0 #b98a00,0 11px 0 -1px #112a96}
 </style>
 <div id="mais">
  <section class="wrap" style="padding-bottom:44px">
@@ -1304,7 +1344,7 @@ const SALVAR=true;
 try{const g=SALVAR&&JSON.parse(localStorage.getItem(KEY)||'null');if(g&&typeof g.q==='object'&&Array.isArray(g.dias)&&Array.isArray(g.dg))Object.assign(E,g)}catch{}
 let GRV=true;try{localStorage.setItem('t','1');localStorage.removeItem('t')}catch{GRV=false} /* o aparelho deixa salvar? */
 const salva=()=>{if(SALVAR)try{localStorage.setItem(KEY,JSON.stringify(E))}catch{}};
-const zera=()=>{C=null;gC();E={tr:null,q:{},dias:[],dg:[]};S=G=L=PL=null;clR=null;clE='';F.a=F.n='';voz=false;try{localStorage.removeItem(KEY)}catch{}tela('inicio')};
+const zera=()=>{C=null;gC();E={tr:null,q:{},dias:[],dg:[]};acendeu=false;S=G=L=PL=null;clR=null;clE='';F.a=F.n='';voz=false;try{localStorage.removeItem(KEY)}catch{}tela('inicio')};
 
 /* voz */
 let tAv; const aviso=t=>{const a=$('#aviso');a.textContent=t;a.hidden=false;clearTimeout(tAv);tAv=setTimeout(()=>a.hidden=true,5000)};
@@ -1370,7 +1410,7 @@ function sessao(foco){
  if(S.i>=S.l.length){
   if(S.n&&E.se)delete E.se[E.tr];marca('q');const fl=E.pl?faltaT():0;
   const n=S.l.length,m=S.volta?`${S.volta===1?'1 questão vai':S.volta+' questões vão'} voltar amanhã para você fixar.`:'As questões voltam em 7 dias, para você não esquecer.';
-  app.innerHTML=fz(`<section class="wrap sess ${b?'base':''}"><div class="card"><h1 tabindex="-1">${fl?'Questões feitas':'Pronto por hoje'}</h1><p style="margin:14px 0">Você acertou ${S.ok} de ${n} de primeira. ${m}</p>${!b&&S.ok<=2&&S.er.length?`<div class="fb"><strong>Desça um degrau nestes assuntos</strong>Travar em um tema não quer dizer que você está na trilha errada. Reforce só ele e volte.<div class="row" style="margin-top:10px">${S.er.slice(0,3).map(l=>`<button class="alt" data-aula="${l}">${AULAS.find(a=>a.id===l).t}</button>`).join('')}</div></div>`:''}${b&&S.ok>=4&&S.l.some(id=>/^[pe]/.test(id))?`<div class="fb"><strong>Já dá para subir um degrau</strong>Você foi bem na ponte. Tente uma sessão da Trilha Prova. A Base continua aqui.<div style="margin-top:10px"><button class="alt" data-tr="prova">Tentar a Prova</button></div></div>`:''}<div class="row"><button class="go" data-v="hoje">${fl?'Ver o que falta hoje':'Terminar'}</button><button class="alt" data-a="mais">Fazer mais 5</button></div></div></section>`);
+  app.innerHTML=fz(`<section class="wrap sess ${b?'base':''}"><div class="card"><h1 tabindex="-1">${fl?'Questões feitas':'Pronto por hoje'}</h1><p style="margin:14px 0">Você acertou ${S.ok} de ${n} de primeira. ${m}</p>${chamaFim()}${!b&&S.ok<=2&&S.er.length?`<div class="fb"><strong>Desça um degrau nestes assuntos</strong>Travar em um tema não quer dizer que você está na trilha errada. Reforce só ele e volte.<div class="row" style="margin-top:10px">${S.er.slice(0,3).map(l=>`<button class="alt" data-aula="${l}">${AULAS.find(a=>a.id===l).t}</button>`).join('')}</div></div>`:''}${b&&S.ok>=4&&S.l.some(id=>/^[pe]/.test(id))?`<div class="fb"><strong>Já dá para subir um degrau</strong>Você foi bem na ponte. Tente uma sessão da Trilha Prova. A Base continua aqui.<div style="margin-top:10px"><button class="alt" data-tr="prova">Tentar a Prova</button></div></div>`:''}<div class="row"><button class="go" data-v="hoje">${fl?'Ver o que falta hoje':'Terminar'}</button><button class="alt" data-a="mais">Fazer mais 5</button></div></div></section>`);
   if(b&&voz)fala(`Pronto por hoje. Você acertou ${S.ok} de ${n} de primeira. ${m}`);
   S=null;topo();return}
  const q=atual(),s=S.st;
@@ -1448,8 +1488,27 @@ const MT=t=>t.k==='a'?20:t.k==='r'?(E.pl.m>=60?60:20):E.tr==='base'?10:15;
 const nomeT=t=>t.k==='a'?curto(pegaA(t.id).t):t.k==='r'?(E.pl.m>=60?'Redação inteira, à mão':'Um pedaço da redação'):'5 questões';
 const matA=id=>DISC.flat().find(x=>x[1].includes(id))?.[0]||pegaA(id).g;
 const resumo=l=>{const n=l.filter(t=>t.k==='q').length;return[...l.filter(t=>t.k!=='q').map(t=>(feitaT(t)?'✓ ':'')+(t.k==='a'?matA(t.id)+': ':'')+nomeT(t)),...(n?[(l.filter(t=>t.k==='q').every(feitaT)?'✓ ':'')+n*5+' questões']:[])]};
+/* sequência: conta os dias estudados. Uma falta é perdoada; duas seguidas apagam a chama. Com plano, só contam os dias escolhidos */
+let acendeu=false;
+const MS=[3,7,14,30,60,100,180,365,730], plural=n=>n===1?'1 dia':n+' dias';
+function sequencia(){
+ const D=new Set(E.dias),h=new Date(),w=h.getDay(),conta=i=>!E.pl||E.pl.d.includes(((w-i)%7+7)%7),ini=[...D].sort()[0]||dia();
+ let n=0,falta=0,risco=false;const hoje=D.has(dia());
+ for(let i=0;dia(-i)>=ini;i++){if(D.has(dia(-i))){if(!n)risco=!hoje&&falta===1;n++;falta=0}else if(i&&conta(i)&&++falta>1)break}
+ if(n>(E.rec||0))E.rec=n;
+ return{n,hoje,risco,vale:conta(0),px:MS.find(x=>x>n)||n+365,ant:[...MS].reverse().find(x=>x<=n)||0}}
+const flama=(on,n=0,ac)=>{const z=n>=30,c=on?(z?['#1a3ccf','#112a96','#7f9bff','#fff']:['#f0641e','#b93f0a','#ffd01f','#fff6d0']):['#e3dcc6','#c9c0a4','#f1ecdc','#fff'];
+ return`<svg class="fl ${on?'on':''} ${ac?'ac':''}" viewBox="0 0 64 82" aria-hidden="true">${ac?'<circle class="s" cx="14" cy="26" r="3" fill="#ffd01f"/><circle class="s" cx="51" cy="22" r="2.5" fill="#f0641e"/><circle class="s" cx="42" cy="8" r="2" fill="#ffd01f"/>':''}<g class="a"><path d="M35 7C39 21 57 29 57 53A22 22 0 0 1 13 53C13 41 20 35 23 25 26 31 28 34 31 35 34 27 33 17 35 7Z" fill="${c[1]}"/><path d="M32 4C36 18 54 26 54 50A22 22 0 0 1 10 50C10 38 17 32 20 22 23 28 25 31 28 32 31 24 30 14 32 4Z" fill="${c[0]}"/></g><g class="b"><path d="M32 34C36 42 45 47 45 58A13 13 0 0 1 19 58C19 49 28 45 32 34Z" fill="${c[2]}"/></g><g class="c"><path d="M32 51C34 55 38 58 38 63A6 6 0 0 1 26 63C26 58 30 55 32 51Z" fill="${c[3]}"/></g></svg>`};
+/* cartão da chama na tela Hoje */
+function cartaoS(){
+ const q=sequencia(),h=new Date(),w=h.getDay(),n=q.n,ac=acendeu;acendeu=false;
+ const sem=DS.map((d,i)=>({d,f:E.dias.includes(dia(i-w)),h:i===w,o:E.pl&&!E.pl.d.includes(i)})),tot=sem.filter(x=>x.f).length,mt=E.pl?E.pl.d.length:4;
+ const px=E.pl?[1,2,3,4,5,6,7].find(i=>E.pl.d.includes((w+i)%7)):1,volta=px===1?'amanhã':px===7?'na semana que vem':DNM[(w+px)%7].toLowerCase();
+ const t=q.hoje?(MS.includes(n)?`Você chegou a ${plural(n)}. `:'Chama acesa hoje. ')+`Volte ${volta}.`:n?(!q.vale?'Hoje é folga. Sua chama continua acesa.':q.risco?'Você faltou um dia e a chama esperou. Estude hoje para ela não apagar.':'Faça uma aula ou 5 questões hoje para a chama continuar.'):E.dias.length?'A chama apagou. O que você aprendeu continua com você. Acenda de novo hoje.':'Faça uma aula ou 5 questões e acenda sua chama.';
+ return`<div class="card seq"><div class="tp">${flama(n&&(q.hoje||!q.vale),n,ac)}<div><h3><b>${n}</b>${n===1?'dia':'dias'} de sequência</h3><p>${t}</p></div></div><div class="dias" role="img" aria-label="${tot} de ${mt} dias estudados nesta semana">${sem.map(x=>`<div class="${x.f?'f':''} ${x.h?'h':''} ${x.o?'o':''}"><i>${x.f?flama(true,n):''}</i>${x.d}</div>`).join('')}</div>${n?`<span class="mt ${n>=30?'z':''}" aria-hidden="true"><i style="width:${Math.max(6,Math.round((n-q.ant)/(q.px-q.ant)*100))}%"></i></span><p style="font-size:16px">${q.px-n===1?'Falta 1 dia':`Faltam ${q.px-n} dias`} para chegar a ${q.px}.${q.px===30?' Com 30, a chama fica azul.':''}${E.rec>n?` Seu recorde é ${E.rec}.`:''}</p>`:''}<details><summary>Como funciona a chama</summary><p>Uma aula, uma redação ou 5 questões acendem o dia. ${E.pl?'Seus dias de folga não contam como falta. ':''}Faltou um dia, a chama espera. Faltou dois seguidos, ela apaga e a contagem recomeça.</p><p>Suas respostas e aulas nunca se perdem.</p></details></div>`}
+const chamaFim=()=>{if(!acendeu)return'';acendeu=false;const{n,px}=sequencia();return`<div class="fch">${flama(true,n,true)}<div><strong>${MS.includes(n)?`Você chegou a ${plural(n)}!`:n===1?'Chama acesa':`${plural(n)} de sequência`}</strong>${n===1?'É o primeiro dia. Volte para ela crescer.':`Próxima marca: ${px} dias.`}</div></div>`};
 function marca(k,id){
- if(!E.dias.includes(dia()))E.dias.push(dia());
+ if(!E.dias.includes(dia())){E.dias.push(dia());acendeu=true;const n=sequencia().n;if(k!=='q')aviso(n===1?'Chama acesa. É o seu primeiro dia.':`Chama acesa. ${plural(n)} de sequência.`)}
  const t=E.pl&&doDia()?.find(t=>t.k===k&&!t.f&&(k!=='a'||t.id===id));if(t)t.f=1;if(k==='r'&&E.hj)Object.values(E.hj).forEach(h=>h.ch?.startsWith(dia()+',')&&h.t.forEach(t=>{if(t.k==='r')t.f=1}));salva()}
 const faltaT=()=>(doDia()||[]).filter(t=>!feitaT(t)).length;
 const cursoN=()=>E.pl.g==='ns'?'':E.pl.n||GC[E.pl.g][0];
@@ -1474,11 +1533,10 @@ function cartaoH(){
 /* a semana, na tela Progresso */
 const semH=()=>!E.pl?`<div class="card" style="margin-top:16px"><h2 style="font-size:22px">Monte sua semana</h2><p style="margin:8px 0 14px">Diga o curso, os dias e o tempo. O site organiza o resto.</p><button class="go" data-v="plano">Montar</button></div>`:`<div class="card" style="margin-top:16px"><h2 style="font-size:22px">Sua semana</h2><p style="margin:8px 0 6px">${cursoN()?esc(cursoN())+'. ':''}${E.pl.d.length} ${E.pl.d.length===1?'dia':'dias'}, ${E.pl.m===90?'1h30 ou mais':E.pl.m===60?'1 hora':E.pl.m+' minutos'} por dia.</p><ol class="sm">${semana().map(x=>`<li class="${x.hoje?'h':''}"><b>${DNM[x.d]}${x.hoje?', hoje':''}</b>${x.pas?`<span>${x.feito?'Você estudou':'Passou, sem problema'}</span>`:`<ul>${resumo(x.t).map(t=>`<li>${t}</li>`).join('')}</ul>`}</li>`).join('')}</ol><p style="font-size:16px;margin-bottom:12px">Os próximos dias mudam conforme você acerta e erra.</p><button class="alt" data-v="plano">Mudar meu plano</button></div>`;
 function hoje(){
- const p=pend().length,n=novas().length,b=E.tr==='base',h=new Date(),ini=-h.getDay(),feito=E.dias.includes(dia());
- const sem=DS.map((d,i)=>({d,f:E.dias.includes(dia(ini+i)),h:i===h.getDay()})),tot=sem.filter(x=>x.f).length,mt=E.pl?E.pl.d.length:4;
+ const p=pend().length,n=novas().length,b=E.tr==='base',feito=E.dias.includes(dia());
  const m=p?`${p===1?'1 questão voltou':p+' questões voltaram'} para revisão. ${n?'O resto é novo.':''}`:n?(b?`${Math.min(5,n)} ${n===1?'questão nova':'questões novas'}, com miniaula antes.`:`${Math.min(5,n)} ${n===1?'questão nova':'questões novas'} do ENEM: ${[...new Set(novas().slice(0,5).map(q=>q.m))].join(', ').replace(/, ([^,]*)$/,' e $1')}.`):'Você já viu todas as questões do protótipo. Dá para repetir quando quiser.';
- app.innerHTML=`<section class="wrap painel ${b?'base':''}">${E.pl?cartaoH():`<div class="card"><h1 tabindex="-1">${feito?'Você já estudou hoje':'Seu estudo de hoje'}</h1><p style="margin:14px 0 20px">${m}</p><button class="go" data-a="ini">${feito?'Estudar mais um pouco':'Começar'}</button>${b?'':`<details style="margin-top:20px"><summary>Como o site escolhe</summary><p>Primeiro vem o que está na hora de rever. Depois entram as novas, começando pela área em que você mais erra.</p><p style="margin-top:8px">Cada área começa nas médias. Acertou 4 das últimas 5, ela passa para as difíceis. Errou 3 difíceis seguidas, volta um degrau.</p><p style="margin:8px 0 14px">O nível de cada questão é uma estimativa nossa.</p></details>`}</div><div class="card pz"><h3>Tem um curso em mente?</h3><p style="margin:8px 0 14px">Responda três perguntas e receba a semana pronta. Se ainda não sabe, também funciona.</p><button class="alt" data-v="plano">Montar minha semana</button></div>`}
- ${b||E.li?'':`<div class="card"><h3>Qual língua você vai fazer no ENEM?</h3><p style="margin:8px 0 14px">São 5 questões. O site inclui a que você escolher.</p><div class="row"><button class="alt" data-li="en">Inglês</button><button class="alt" data-li="es">Espanhol</button></div></div>`}<div class="card"><h3>${E.pl?'Seus dias nesta semana':'Meta: 4 dias por semana'}</h3><div class="dias" role="img" aria-label="${tot} dias estudados nesta semana">${sem.map(x=>`<div class="${x.f?'f':''} ${x.h?'h':''}"><i></i>${x.d}</div>`).join('')}</div><p style="font-size:17px">${tot>=mt?'Meta batida nesta semana.':tot?`${tot} de ${mt}. Faltar um dia não apaga nada.`:'Comece com um dia. Faltar não apaga seu progresso.'}</p></div></section>`;
+ app.innerHTML=`<section class="wrap painel ${b?'base':''}">${E.pl?cartaoH()+cartaoS():`<div class="card"><h1 tabindex="-1">${feito?'Você já estudou hoje':'Seu estudo de hoje'}</h1><p style="margin:14px 0 20px">${m}</p><button class="go" data-a="ini">${feito?'Estudar mais um pouco':'Começar'}</button>${b?'':`<details style="margin-top:20px"><summary>Como o site escolhe</summary><p>Primeiro vem o que está na hora de rever. Depois entram as novas, começando pela área em que você mais erra.</p><p style="margin-top:8px">Cada área começa nas médias. Acertou 4 das últimas 5, ela passa para as difíceis. Errou 3 difíceis seguidas, volta um degrau.</p><p style="margin:8px 0 14px">O nível de cada questão é uma estimativa nossa.</p></details>`}</div>${cartaoS()}<div class="card pz"><h3>Tem um curso em mente?</h3><p style="margin:8px 0 14px">Responda três perguntas e receba a semana pronta. Se ainda não sabe, também funciona.</p><button class="alt" data-v="plano">Montar minha semana</button></div>`}
+ ${b||E.li?'':`<div class="card"><h3>Qual língua você vai fazer no ENEM?</h3><p style="margin:8px 0 14px">São 5 questões. O site inclui a que você escolher.</p><div class="row"><button class="alt" data-li="en">Inglês</button><button class="alt" data-li="es">Espanhol</button></div></div>`}</section>`;
 }
 function progresso(){
  const rv=revisao(),sv=`<p style="font-size:16px;margin-top:26px">${GRV?'Seu progresso fica salvo neste aparelho e neste navegador. Em outro celular, você começa do zero. Para apagar, toque em Recomeçar.':'Este navegador não está deixando salvar. Se você fechar a página, o progresso se perde.'}</p>`;
