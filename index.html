@@ -107,6 +107,9 @@ select:focus-visible,textarea:focus-visible{outline:4px solid var(--azul);outlin
 .ln{display:flex;height:var(--c)}.ln i{width:var(--c);flex:none;font-style:normal;line-height:var(--c);text-align:center}.ln.u{box-shadow:0 2px 0 #1230a0}
 .ln.v i{font-size:17px}.dv{display:flex}.dv>div{flex:none}.tente .arm{--c:20px;font-size:22px;background:repeating-linear-gradient(#0000 0 19px,#d5dff7 19px 20px),repeating-linear-gradient(90deg,#0000 0 19px,#d5dff7 19px 20px),#fff}.tente .res p,.tente .res .mao{padding-bottom:0}.ch{border-left:2px solid #1230a0;align-self:flex-start}.ch .ln:first-child{box-shadow:0 2px 0 #1230a0}
 .lic>p,.lic>ul,.lic>ol{margin:14px 0}.lic>.res,.lic>.mao{margin:16px 0}.lic ul,.lic>ol:not(.res){padding-left:1.2em}.lic li+li{margin-top:7px}.lic .res li+li{margin:0}
+.cneta{cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;white-space:normal;margin-bottom:8px}.cneta .lin1{display:block}.risca{padding:8px 18px}.risca .lin1{padding:9px 0;min-height:44px}.subl .lin1{line-height:2}
+.pw.on{text-decoration:line-through 3px var(--tom)}.risca .pw.on{color:#6b6552}.subl .pw.on{text-decoration:underline 3px var(--azul);text-underline-offset:5px;text-decoration-skip-ink:none}
+.pdica{display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:15px}.pdica button{min-height:44px;padding:0 4px;font-weight:700;text-decoration:underline;flex:none}
 .tente{background:#fff3c4;border-radius:14px;padding:16px 18px 6px;margin-top:22px}.tente details{border-bottom:0!important;margin-top:12px}.tente details>p,.tente details>.mao{padding-bottom:12px}
 .ver{text-decoration:underline;text-underline-offset:4px;padding:0}
 </style>
@@ -252,9 +255,9 @@ const AULAS=[
 {id:'questao',t:'Como resolver uma questão do ENEM',s:'Do comando ao gabarito',p:[
 {h:'Comece pelo fim',b:'<p>Antes de ler o texto, leia a última frase antes das alternativas. Ela é o <strong>comando</strong>: diz o que você precisa descobrir.</p><p>Sem o comando, você lê tudo com a mesma atenção e depois volta para ler de novo. Com ele, você já lê procurando.</p><div class="obj jornal">“No texto, a autora critica…”</div><p>Achou o verbo? É “critica”. Então você vai procurar uma reclamação no texto. Se fosse “a finalidade do texto é”, você procuraria para que ele foi escrito.</p>',
 q:'Comando: “De acordo com o texto, a causa do problema é…”. O que você vai procurar?',a:'<p>O motivo. Fique de olho em palavras como porque, já que, devido a. Uma alternativa que fale da <em>consequência</em> do problema pode até ser verdade, mas não responde.</p>'},
-{h:'Leia com o lápis na mão',b:'<p>Leia o texto marcando pouco. Três marcas bastam:</p><ul><li><strong>Sublinhe</strong> a frase que responde ao comando.</li><li><strong>Circule</strong> mas, porém, no entanto. A ideia mais importante costuma vir depois.</li><li><strong>Olhe a fonte</strong> no rodapé: autor, ano e onde saiu. Uma charge de 1970 e uma notícia de hoje pedem leituras diferentes.</li></ul><p>Vamos usar este texto até o fim da aula:</p><div class="obj jornal">Célia costura em casa desde que a fábrica fechou. Ganha por peça e diz que agora faz o próprio horário. Na semana passada, para entregar uma encomenda, trabalhou três noites até uma da manhã.</div>',
+{h:'Leia com o lápis na mão',m:'s',b:'<p>Leia o texto marcando pouco. Três marcas bastam:</p><ul><li><strong>Sublinhe</strong> a frase que responde ao comando.</li><li><strong>Circule</strong> mas, porém, no entanto. A ideia mais importante costuma vir depois.</li><li><strong>Olhe a fonte</strong> no rodapé: autor, ano e onde saiu. Uma charge de 1970 e uma notícia de hoje pedem leituras diferentes.</li></ul><p>Vamos usar este texto até o fim da aula:</p><div class="obj jornal">Célia costura em casa desde que a fábrica fechou. Ganha por peça e diz que agora faz o próprio horário. Na semana passada, para entregar uma encomenda, trabalhou três noites até uma da manhã.</div>',
 q:'Comando: “O texto mostra uma contradição entre…”. O que você sublinharia?',a:'<p>Duas partes que brigam entre si: <strong>“faz o próprio horário”</strong> e <strong>“trabalhou três noites até uma da manhã”</strong>.</p>'},
-{h:'Elimine antes de escolher',b:'<p>As erradas costumam cair em três tipos:</p><ul><li><strong>Fala demais:</strong> diz algo que o texto não disse.</li><li><strong>Fala o contrário:</strong> inverte uma informação.</li><li><strong>Fala de outra coisa:</strong> pode até ser verdade, mas não responde ao comando.</li></ul><p>O texto da Célia mostra uma contradição entre:</p><div class="obj jornal">A) a renda por peça e o preço da linha<br>B) a liberdade de horário e a pressão das encomendas<br>C) o fim da fábrica e a falta de estudo de Célia<br>D) a costura em casa e a vontade de voltar à fábrica</div>',
+{h:'Elimine antes de escolher',m:'r',b:'<p>As erradas costumam cair em três tipos:</p><ul><li><strong>Fala demais:</strong> diz algo que o texto não disse.</li><li><strong>Fala o contrário:</strong> inverte uma informação.</li><li><strong>Fala de outra coisa:</strong> pode até ser verdade, mas não responde ao comando.</li></ul><p>O texto da Célia mostra uma contradição entre:</p><div class="obj jornal">A) a renda por peça e o preço da linha<br>B) a liberdade de horário e a pressão das encomendas<br>C) o fim da fábrica e a falta de estudo de Célia<br>D) a costura em casa e a vontade de voltar à fábrica</div>',
 q:'Risque uma por uma, dizendo o motivo.',a:'<p><strong>A</strong> sai: o texto não fala do preço da linha.</p><p><strong>C</strong> sai: ninguém falou do estudo dela.</p><p><strong>D</strong> sai: o texto não diz que ela quer voltar.</p><p><strong>B</strong> fica: ela diz que escolhe o horário, mas a encomenda decide por ela.</p>'},
 {h:'Use bem o tempo',b:'<p>No primeiro dia são 90 questões e a redação em 5h30. Separando 1 hora para a redação, sobra isto:</p>'+res([['Passe o tempo que sobrou para minutos.',mao('4h30 = 4 × 60 + 30 = 270 minutos')],['Divida pelas 90 questões. Corte um zero de cada lado: 27 ÷ 9.',mao('270 ÷ 90 = 3 minutos por questão')]])+'<p>E ainda tem o cartão-resposta. Por isso, faça em duas voltas:</p><ul><li><strong>1ª volta:</strong> resolva as que você sabe. Travou? Marque e siga.</li><li><strong>2ª volta:</strong> volte nas marcadas.</li><li>Guarde uns 20 minutos para passar as respostas para o cartão.</li></ul><p>A nota do ENEM leva em conta a coerência dos acertos. Garantir as fáceis vale muito.</p>',
 q:'No segundo dia são 90 questões em 5 horas. Quantos minutos para cada uma?',a:res([['5 horas em minutos.',mao('5 × 60 = 300 minutos')],['Divida por 90, cortando um zero: 30 ÷ 9.',dv([' 30','_−27','  3'],'9','3','30 dividido por 9 dá 3 e sobra 3')],['Dá 3 minutos e sobra um pouco. Descontando o cartão, conte com 3 minutos.']])},
@@ -290,7 +293,7 @@ q:'Qual é o tom, e o que o autor critica?',a:'<p>Ironia. Ele critica a distânc
 {h:'Para que o texto foi escrito',b:'<p>Muitas questões perguntam a <strong>função</strong> ou a <strong>finalidade</strong>. Procure o que o texto tenta fazer com o leitor:</p><ul><li><strong>Convencer:</strong> verbos de ordem, como use, evite, doe. Comum em campanhas.</li><li><strong>Informar:</strong> dados, datas, linguagem direta. Comum em notícias.</li><li><strong>Emocionar:</strong> sentimentos, primeira pessoa. Comum em cartas e poemas.</li><li><strong>Ensinar a fazer:</strong> passos em ordem. Comum em receitas e manuais.</li></ul>',
 q:'“Na dúvida, não ultrapasse. Quem te espera em casa prefere que você demore.” Qual é a finalidade?',a:'<p>Convencer o motorista a dirigir com cuidado. O verbo de ordem “não ultrapasse” entrega. A frase sobre quem espera em casa usa a emoção como argumento, mas o objetivo continua sendo mudar o comportamento.</p>'}]}];
 
-const P=(h,b,q,a)=>({h,b,q,a}), li=(...x)=>'<ul>'+x.map(t=>`<li>${t}</li>`).join('')+'</ul>', cx=t=>`<div class="obj jornal">${t}</div>`;
+const P=(h,b,q,a,m)=>({h,b,q,a,m}), li=(...x)=>'<ul>'+x.map(t=>`<li>${t}</li>`).join('')+'</ul>', cx=t=>`<div class="obj jornal">${t}</div>`;
 AULAS[0].g='Estratégia de prova';AULAS[1].g='Redação';AULAS[2].g='Matemática';AULAS[3].g='Linguagens';
 AULAS.push(
 {id:'m750',g:'Estratégia de prova',t:'O caminho para passar de 750',s:'Meta, nota, simulado e semana de estudo',p:[
@@ -748,7 +751,7 @@ P('Um parágrafo de alto nível','<p>Compare os dois:</p>'+cx('<b>[Fraco]</b> O 
 AULAS.push(
 {id:'ing',g:'Linguagens',t:'Inglês para a prova, sem saber inglês',s:'O que dá para entender com o que você já tem',p:[
 P('O que a prova cobra','<p>São 5 questões de língua estrangeira, as primeiras do primeiro dia. Você escolhe inglês ou espanhol na inscrição.</p><p>A boa notícia: <strong>o comando e as alternativas vêm em português</strong>. Só o texto é em inglês. Ninguém pede para você falar, escrever ou decorar regra. Pedem para entender a ideia.</p>'+li('Leia primeiro o comando, em português.','Depois as alternativas. Elas já contam do que o texto pode tratar.','Só então leia o texto, procurando.'),'Um comando diz: “O texto tem por objetivo”. O que você vai procurar no texto em inglês?','<p>O que o autor quer: reclamar, convencer, informar, elogiar. Isso costuma aparecer no começo ou na última frase. Você não precisa traduzir tudo.</p>'),
-P('Palavras que você já sabe','<p>Muita palavra em inglês é prima do português. Terminou parecido, costuma ser parente:</p>'+li('<strong>-tion</strong> vira -ção: education, information, situation','<strong>-ty</strong> vira -dade: university, society, reality','<strong>-ly</strong> vira -mente: finally, immediately','<strong>-ment</strong> vira -mento: movement, treatment')+'<p>Leia este trecho sublinhando só o que você reconhece:</p>'+cx('Public transportation is a social right. Without it, many students abandon the university.'),'Sem dicionário, qual é a ideia do trecho?','<p>Você provavelmente pegou: transporte público, social, estudantes, abandonar, universidade.</p><p>A ideia: transporte público é um direito, e sem ele muitos estudantes largam a universidade.</p>'),
+P('Palavras que você já sabe','<p>Muita palavra em inglês é prima do português. Terminou parecido, costuma ser parente:</p>'+li('<strong>-tion</strong> vira -ção: education, information, situation','<strong>-ty</strong> vira -dade: university, society, reality','<strong>-ly</strong> vira -mente: finally, immediately','<strong>-ment</strong> vira -mento: movement, treatment')+'<p>Leia este trecho sublinhando só o que você reconhece:</p>'+cx('Public transportation is a social right. Without it, many students abandon the university.'),'Sem dicionário, qual é a ideia do trecho?','<p>Você provavelmente pegou: transporte público, social, estudantes, abandonar, universidade.</p><p>A ideia: transporte público é um direito, e sem ele muitos estudantes largam a universidade.</p>','s'),
 P('Palavras que enganam','<p>Algumas parecem português e significam outra coisa. As que mais atrapalham:</p>'+li('<strong>actually</strong>: na verdade (atualmente é currently)','<strong>pretend</strong>: fingir (pretender é intend)','<strong>parents</strong>: pais (parentes é relatives)','<strong>push</strong>: empurrar (puxar é pull)','<strong>college</strong>: faculdade (colégio é high school)','<strong>assist</strong>: ajudar (assistir a um filme é watch)')+'<p>Desconfie quando a tradução parecida deixar a frase estranha.</p>','“My parents actually pretend to like my music.” O que a pessoa disse?','<p>“Meus <strong>pais</strong>, <strong>na verdade</strong>, <strong>fingem</strong> gostar da minha música.” Quem traduz no impulso entende que os parentes atualmente pretendem gostar, o contrário do que ela quis dizer.</p>'),
 P('As palavras pequenas mandam','<p>Elas ligam as ideias, e a resposta costuma estar perto delas. Vale decorar:</p>'+li('<strong>but, however, yet</strong>: mas, porém. O que vem depois é o mais importante.','<strong>although, despite</strong>: embora, apesar de','<strong>because, since</strong>: porque, já que','<strong>so, therefore</strong>: então, portanto','<strong>if, unless</strong>: se, a menos que','<strong>not, never, without</strong>: negam a frase inteira'),'“Despite the rain, the workers finished the job.” Eles terminaram ou não?','<p>Terminaram. <strong>Despite</strong> é “apesar de”: apesar da chuva, os trabalhadores terminaram o serviço.</p>'),
 P('Um texto do começo ao fim','<p>Este foi escrito para treinar:</p>'+cx('Every morning, Rosa takes two buses to work. The trip takes almost two hours. She used to hate it. But last year she started to read on the bus, and now she says the trip is too short.')+'<p>Comando: a mudança de Rosa em relação à viagem aconteceu porque ela</p>'+cx('A) passou a morar mais perto do trabalho<br>B) começou a ler no ônibus<br>C) trocou de emprego<br>D) deixou de usar transporte público<br>E) passou a dormir no caminho'),'Ache a palavra que marca a virada e marque a resposta.','<p>A virada é <strong>But</strong>. Antes dela, Rosa odiava a viagem (“used to hate it”). Depois, “started to read on the bus”: começou a ler no ônibus. Letra <strong>B</strong>.</p><p>“Too short” quer dizer curta demais. A viagem não ficou menor: a leitura fez parecer.</p>')]},
@@ -1353,9 +1356,11 @@ const novas=()=>{const l=Q[E.tr].filter(q=>vale(q)&&!E.q[q.id]);if(E.tr!=='prova
  while(g.some(x=>x.length)){const a=[0,1,2,3].filter(a=>g[a].length).sort((x,y)=>(ct[x]+1)/w[x]-(ct[y]+1)/w[y])[0];o.push(g[a].shift());ct[a]++}return o};
 const livres=()=>{const l=Q.prova.filter(q=>vale(q)&&(F.a===''||q.a4===+F.a)&&(F.n===''||q.nv===+F.n)),n=l.filter(q=>!E.q[q.id]);return(n.length?n:l).sort(()=>Math.random()-.5)};
 function monta(rev,livre){
+ const g=!rev&&!livre&&E.se?.[E.tr];
+ if(g&&g.d===dia()&&g.l.every(id=>{const q=Q[E.tr].find(q=>q.id===id);return q&&vale(q)})){S={...g,st:{},er:[...g.er]};aviso('Continuando de onde você parou.');return sessao(true)}
  let l=livre?livres():rev?Q[E.tr].filter(q=>E.q[q.id]?.due).filter(vale).sort((a,b)=>E.q[a.id].due<E.q[b.id].due?-1:1):[...pend(),...novas()];
  if(!l.length)l=Q[E.tr].filter(vale).sort(()=>Math.random()-.5);
- S={l:l.slice(0,5).map(q=>q.id),i:0,ok:0,st:{},volta:0,er:[]};sessao(true);
+ S={l:l.slice(0,5).map(q=>q.id),i:0,ok:0,st:{},volta:0,er:[],n:!rev&&!livre};sessao(true);
 }
 const leA=a=>a.h+'. '+a.x+' Exemplo: '+a.ex+' '+a.r.join('. ')+'.';
 const naAula=q=>q.a&&!S.st.fim&&(S.st.ver??!E.q[q.id]);
@@ -1363,7 +1368,7 @@ const atual=()=>Q[E.tr].find(q=>q.id===S.l[S.i]);
 function sessao(foco){
  nav(null);const b=E.tr==='base';
  if(S.i>=S.l.length){
-  marca('q');const fl=E.pl?faltaT():0;
+  if(S.n&&E.se)delete E.se[E.tr];marca('q');const fl=E.pl?faltaT():0;
   const n=S.l.length,m=S.volta?`${S.volta===1?'1 questão vai':S.volta+' questões vão'} voltar amanhã para você fixar.`:'As questões voltam em 7 dias, para você não esquecer.';
   app.innerHTML=fz(`<section class="wrap sess ${b?'base':''}"><div class="card"><h1 tabindex="-1">${fl?'Questões feitas':'Pronto por hoje'}</h1><p style="margin:14px 0">Você acertou ${S.ok} de ${n} de primeira. ${m}</p>${!b&&S.ok<=2&&S.er.length?`<div class="fb"><strong>Desça um degrau nestes assuntos</strong>Travar em um tema não quer dizer que você está na trilha errada. Reforce só ele e volte.<div class="row" style="margin-top:10px">${S.er.slice(0,3).map(l=>`<button class="alt" data-aula="${l}">${AULAS.find(a=>a.id===l).t}</button>`).join('')}</div></div>`:''}${b&&S.ok>=4&&S.l.some(id=>/^[pe]/.test(id))?`<div class="fb"><strong>Já dá para subir um degrau</strong>Você foi bem na ponte. Tente uma sessão da Trilha Prova. A Base continua aqui.<div style="margin-top:10px"><button class="alt" data-tr="prova">Tentar a Prova</button></div></div>`:''}<div class="row"><button class="go" data-v="hoje">${fl?'Ver o que falta hoje':'Terminar'}</button><button class="alt" data-a="mais">Fazer mais 5</button></div></div></section>`);
   if(b&&voz)fala(`Pronto por hoje. Você acertou ${S.ok} de ${n} de primeira. ${m}`);
@@ -1388,6 +1393,7 @@ function responde(i,duv){
  let e=limpo?(a?(rev?a.e+1:a.e):2):0;
  if(!limpo){S.volta++;if(q.l&&!S.er.includes(q.l))S.er.push(q.l)}
  const p=a?a.p:+limpo;E.q[q.id]=e>=INT.length?{e,p,due:null}:{e,p,due:limpo&&a&&!rev?a.due||dia(INT[e]):dia(INT[e])};
+ if(S.n)(E.se=E.se||{})[E.tr]={d:dia(),l:S.l,i:S.i+1,ok:S.ok,volta:S.volta,er:S.er,n:true};
  salva();if(b&&voz)fala((ok?'Certo. ':'A certa é a letra '+'ABCDE'[q.c]+'. ')+q.e);sessao();
 }
 
@@ -1424,12 +1430,17 @@ function tarefas(d,pega){
  if(m===20)E.pl.d.indexOf(d)%2?q():A();else{A();q();if(m>=60)q();if(m>=90)A()}
  return o}
 const feitaT=t=>!!t.f||t.k==='a'&&fezA(t.id);
-/* as tarefas de hoje ficam fixas até o dia acabar; os outros dias são recalculados */
+/* as tarefas de hoje ficam fixas até o dia acabar, uma lista por trilha (E.hj.base, E.hj.prova); mudar o plano mantém o que já foi feito */
 function doDia(){
  const w=new Date().getDay();if(!E.pl||!E.pl.d.includes(w))return null;
  const ch=[dia(),E.tr,E.pl.g,E.pl.m,E.pl.d.join('')].join();
- if(E.hj?.ch!==ch){const f=fila(4);let i=0;E.hj={ch,t:tarefas(w,()=>f[i++])};salva()}
- return E.hj.t}
+ if(E.hj?.ch)E.hj={[E.hj.ch.split(',')[1]]:E.hj};
+ const H=E.hj=E.hj||{},v=H[E.tr];
+ if(v?.ch!==ch){const f=fila(4);let i=0;const t=tarefas(w,()=>f[i++]),hj=x=>x?.ch.startsWith(dia()+',');
+  if(hj(v))v.t.filter(feitaT).forEach(x=>{const n=t.find(y=>y.k===x.k&&!feitaT(y));if(n)Object.assign(n,x,{f:1})});
+  if(Object.values(H).some(x=>hj(x)&&x.t.some(y=>y.k==='r'&&y.f)))t.forEach(y=>{if(y.k==='r')y.f=1});
+  H[E.tr]={ch,t};salva()}
+ return H[E.tr].t}
 function semana(){
  const w=new Date().getDay(),h=doDia(),f=fila(16,(h||[]).filter(t=>t.k==='a').map(t=>t.id));let i=0;
  return E.pl.d.map(d=>({d,pas:d<w,hoje:d===w,feito:E.dias.includes(dia(d-w)),t:d<w?[]:d===w?h:tarefas(d,()=>f[i++])}))}
@@ -1439,7 +1450,7 @@ const matA=id=>DISC.flat().find(x=>x[1].includes(id))?.[0]||pegaA(id).g;
 const resumo=l=>{const n=l.filter(t=>t.k==='q').length;return[...l.filter(t=>t.k!=='q').map(t=>(feitaT(t)?'✓ ':'')+(t.k==='a'?matA(t.id)+': ':'')+nomeT(t)),...(n?[(l.filter(t=>t.k==='q').every(feitaT)?'✓ ':'')+n*5+' questões']:[])]};
 function marca(k,id){
  if(!E.dias.includes(dia()))E.dias.push(dia());
- const t=E.pl&&doDia()?.find(t=>t.k===k&&!t.f&&(k!=='a'||t.id===id));if(t)t.f=1;salva()}
+ const t=E.pl&&doDia()?.find(t=>t.k===k&&!t.f&&(k!=='a'||t.id===id));if(t)t.f=1;if(k==='r'&&E.hj)Object.values(E.hj).forEach(h=>h.ch?.startsWith(dia()+',')&&h.t.forEach(t=>{if(t.k==='r')t.f=1}));salva()}
 const faltaT=()=>(doDia()||[]).filter(t=>!feitaT(t)).length;
 const cursoN=()=>E.pl.g==='ns'?'':E.pl.n||GC[E.pl.g][0];
 let PL=null; /* rascunho enquanto a pessoa responde */
@@ -1590,9 +1601,39 @@ if(window.claude?.use)window.claude.use('sample').then(s=>{CL=s;if(s&&E.rd?.f&&d
 async function copiaR(){const r=rd(),t='Tema: '+TEMAS[r.t][0]+'\n\n'+r.x;try{await navigator.clipboard.writeText(t);aviso('Texto copiado. Cole na conversa com o professor.')}catch{const e=$('#rtx');e.focus();e.select();let k=false;try{k=document.execCommand('copy')}catch{}aviso(k?'Texto copiado.':'O texto está selecionado. Toque em copiar.')}}
 let hjv=0,L=null,G=null; /* L = aula aberta, G = sessão pausada */
 function aula(){
- nav(null);const a=AULAS.find(x=>x.id===L.id),p=a.p[L.i],n=a.p.length,u=L.i===n-1;
- app.innerHTML=fz(`<section class="wrap sess"><div class="top"><div class="bar" style="max-width:none" role="img" aria-label="Parte ${L.i+1} de ${n}">${a.p.map((_,i)=>`<i class="${i<=L.i?'f':''}"></i>`).join('')}</div><button data-a="fecha" style="font-weight:700;text-decoration:underline">${G?'Voltar à questão':'Sair'}</button></div><div class="card lic"><p style="font-size:15px;margin:0 0 6px">${a.t}</p><h2 tabindex="-1">${p.h}</h2>${p.b}${p.q?`<div class="tente"><strong>Tente no papel</strong><p>${p.q}</p><details><summary>Ver a resolução</summary>${p.a}</details></div>`:''}<div class="row" style="margin-top:22px">${L.i?'<button class="alt" data-a="ant">Anterior</button>':''}<button class="go" data-a="${u?'fecha':'seg'}">${u?(G?'Voltar à questão':'Terminar aula'):'Continuar'}</button></div></div></section>`);
+ nav(null);(E.lp=E.lp||{})[L.id]=L.i;salva();const a=AULAS.find(x=>x.id===L.id),p=a.p[L.i],n=a.p.length,u=L.i===n-1;
+ app.innerHTML=fz(`<section class="wrap sess"><div class="top"><div class="bar" style="max-width:none" role="img" aria-label="Parte ${L.i+1} de ${n}">${a.p.map((_,i)=>`<i class="${i<=L.i?'f':''}"></i>`).join('')}</div><button data-a="fecha" style="font-weight:700;text-decoration:underline">${G?'Voltar à questão':'Sair'}</button></div><div class="card lic"><p style="font-size:15px;margin:0 0 6px">${a.t}</p><h2 tabindex="-1">${p.h}</h2>${p.b}${p.q?`<div class="tente"><strong>${p.m==='r'?'Agora é com você':'Tente no papel'}</strong><p>${p.q}</p><details><summary>Ver a resolução</summary>${p.a}</details></div>`:''}<div class="row" style="margin-top:22px">${L.i?'<button class="alt" data-a="ant">Anterior</button>':''}<button class="go" data-a="${u?'fecha':'seg'}">${u?(G?'Voltar à questão':'Terminar aula'):'Continuar'}</button></div></div></section>`);
+ if(p.m)caneta($('.lic .jornal'),p.m,a.id+L.i);
  scrollTo(0,0);$('main h2').focus({preventScroll:true});
+}
+/* caneta: arrastar o dedo ou o mouse risca (m='r', linha inteira) ou sublinha (m='s', palavra por palavra) */
+const RM={};
+function caneta(cx,m,id){
+ if(!cx)return;
+ const on=RM[id]=RM[id]||new Set(),risca=m==='r',w=[],lin=[];
+ const novaL=()=>{const l=document.createElement('span');l.className='lin1';if(risca){l.tabIndex=0;l.setAttribute('role','button')}lin.push([]);return l};
+ const f=document.createDocumentFragment();let l=novaL();f.append(l);
+ [...cx.childNodes].forEach(n=>{
+  if(n.nodeName==='BR'){l=novaL();f.append(l);return}
+  (n.textContent.match(/\S+\s*/g)||[]).forEach(t=>{const e=document.createElement('span');e.className='pw';e.textContent=t;e.l=lin.length-1;lin[e.l].push(w.length);w.push(e);l.append(e)})});
+ cx.replaceChildren(f);cx.classList.add('cneta',risca?'risca':'subl');
+ const pe=document.createElement('div');pe.className='pdica';
+ pe.innerHTML=`<span>${risca?'Passe o dedo ou o mouse por cima para riscar. Passe de novo para apagar.':'Passe o dedo ou o mouse por cima para sublinhar. Passe de novo para apagar.'}</span><button type="button">Limpar</button>`;
+ cx.after(pe);const lim=pe.lastChild,els=[...cx.querySelectorAll('.lin1')];
+ const pinta=s=>{w.forEach((e,i)=>{e.classList.toggle('on',s.has(i))});if(risca)els.forEach((e,i)=>e.setAttribute('aria-pressed',lin[i].every(j=>s.has(j))));lim.style.visibility=s.size?'':'hidden'};
+ const grava=s=>{on.clear();s.forEach(i=>on.add(i));pinta(on)};
+ const perto=(x,y,so)=>{let b=-1,d=1e9;w.forEach((e,i)=>{if(so!=null&&e.l!==so)return;for(const r of e.getClientRects()){const dx=Math.max(r.left-x,0,x-r.right),dy=Math.max(r.top-y,0,y-r.bottom),k=dx+dy*4;if(k<d){d=k;b=i}}});return b};
+ let g=null;
+ const ate=i=>{const s=new Set(on);for(let j=Math.min(g.i,i);j<=Math.max(g.i,i);j++)g.apaga?s.delete(j):s.add(j);return s};
+ cx.addEventListener('pointerdown',e=>{if(e.button||g)return;const i=perto(e.clientX,e.clientY);if(i<0)return;g={i,f:i,id:e.pointerId,x:e.clientX,apaga:on.has(i),l:risca?w[i].l:null};cx.setPointerCapture(e.pointerId)});
+ cx.addEventListener('pointermove',e=>{if(!g||e.pointerId!==g.id)return;if(!g.mv&&Math.abs(e.clientX-g.x)<5)return;g.mv=1;g.f=perto(e.clientX,e.clientY,g.l);pinta(ate(g.f))});
+ cx.addEventListener('pointerup',e=>{if(!g||e.pointerId!==g.id)return;let s=ate(g.f);
+  if(risca){const k=lin[g.l],n=Math.abs(g.f-g.i)+1;s=new Set(on);if(!g.mv||n>=k.length*.4)k.forEach(j=>g.apaga?s.delete(j):s.add(j))}
+  g=null;grava(s)});
+ cx.addEventListener('pointercancel',()=>{g=null;pinta(on)});
+ if(risca)cx.addEventListener('keydown',e=>{const i=els.indexOf(e.target);if(i<0||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();const s=new Set(on),a=lin[i].every(j=>s.has(j));lin[i].forEach(j=>a?s.delete(j):s.add(j));grava(s)});
+ lim.onclick=()=>grava(new Set());
+ pinta(on);
 }
 
 const FAQ=[
@@ -1663,7 +1704,7 @@ document.addEventListener('click',ev=>{
  if(d.txt!=null){const e=x.closest('.en');e.replaceChildren(...e.guarda);e.scrollIntoView({block:'start'});e.querySelector('[data-orig]').focus({preventScroll:true});return}
  if(d.zoom!=null){const z=x.closest('.ef').querySelector('.fx');x.textContent=z.classList.toggle('zz')?'Reduzir':'Ampliar';return}
  if(d.ver){const n=+d.ver,y=scrollY;app.innerHTML=fz(`<section class="wrap sess"><div class="card lic"><h1 tabindex="-1" style="font-size:24px">Questão ${num(n)}</h1>${enun(n,true)}${sol(n)}<button class="go" data-a="pvolta">Voltar à correção</button></div></section>`);C.y=y;scrollTo(0,0);return}
- if(d.aula){cala();G=S;S=null;L={id:d.aula,i:+d.pt||0,hj:+d.hj||0};return aula()}
+ if(d.aula){cala();G=S;S=null;L={id:d.aula,i:d.pt!=null?+d.pt:E.lp?.[d.aula]||0,hj:+d.hj||0};return aula()}
  if(d.li){E.li=d.li;salva();aviso('Combinado: '+(d.li==='en'?'inglês':'espanhol')+'.');return tela(V[location.hash.slice(1)]?location.hash.slice(1):'hoje')}
  if(d.pn!=null){PL.g=PL.g==='ns'?'':'ns';const y=scrollY;plano();scrollTo(0,y);$('#plns').focus({preventScroll:true});return}
  if(d.pd){const i=+d.pd;PL.d=PL.d.includes(i)?PL.d.filter(x=>x!==i):[...PL.d,i];x.setAttribute('aria-pressed',PL.d.includes(i));plB();return}
@@ -1680,7 +1721,7 @@ document.addEventListener('click',ev=>{
   if(!S){E.dg.push(i);salva();diag();return}
   if(E.tr==='base')return responde(i);
   S.st.sel=i;sessao();return $(`[data-o="${i}"]`)?.focus({preventScroll:true})}
- const A={plok(){E.pl={n:PL.g==='ns'?'':PL.n.trim().slice(0,60),g:PL.g,d:[...PL.d].sort(),m:PL.m};PL=null;E.hj=null;salva();aviso('Sua semana está pronta.');tela('hoje')},rfiz(){marca('r');tela('hoje')},rcor(){const r=rd();if(nPal(r.x)<20)return aviso('Escreva pelo menos um parágrafo antes de conferir.');r.f=1;if(E.pl&&nl(r.x)>3)marca('r');salva();redacao();$('#rconf').scrollIntoView({block:'start'});$('#rconf h2').focus({preventScroll:true})},rcop(){copiaR()},rcl(){pedeCl()},rpara(){clP?.abort()},rguarda(){const r=rd();if(r.c.some(x=>x==null))return aviso('Marque as quatro primeiras competências.');guarda(nota(r).reduce((a,b)=>a+b,0),0);aviso('Nota guardada.');pintaR()},livre(){monta(false,true)},pvolta(){const y=C.y;tela('provas');scrollTo(0,y)},pcomeca(){C={ano:PV.ano,a:PV.a,t0:Date.now(),r:Array(45).fill(''),g:'',mt:{}};gC();tela('provas')},pauto(){C.li=$('#ling')?.value||String(C.a);C.g=GABS[C.ano][C.li];C.fim=true;C.t1=Date.now();gC();tela('provas')},pman(){C.man=1;gC();tela('provas')},pcorrige(){if((C.g||'').length<45)return aviso('Faltam '+(45-(C.g||'').length)+' letras do gabarito.');C.fim=true;C.t1=Date.now();gC();tela('provas')},psai(){C=null;gC();tela('provas')},seg(){L.i++;aula()},ant(){L.i--;aula()},fecha(){if(L&&L.i===pegaA(L.id).p.length-1){(E.au=E.au||{})[L.id]=1;marca('a',L.id);hjv=L.hj}else hjv=0;L=null;if(G){S=G;G=null;return sessao()}tela(hjv?'hoje':'aulas')},refaz(){E.dg=[];salva();diag()},ini(){$('#mais').hidden=true;monta()},mais(){monta()},rev(){monta(true)},sai(){tela('hoje')},aula(){S.st.ver=false;sessao(true)},ver(){S.st.ver=true;sessao()},
+ const A={plok(){E.pl={n:PL.g==='ns'?'':PL.n.trim().slice(0,60),g:PL.g,d:[...PL.d].sort(),m:PL.m};PL=null;salva();aviso('Sua semana está pronta.');tela('hoje')},rfiz(){marca('r');tela('hoje')},rcor(){const r=rd();if(nPal(r.x)<20)return aviso('Escreva pelo menos um parágrafo antes de conferir.');r.f=1;if(E.pl&&nl(r.x)>3)marca('r');salva();redacao();$('#rconf').scrollIntoView({block:'start'});$('#rconf h2').focus({preventScroll:true})},rcop(){copiaR()},rcl(){pedeCl()},rpara(){clP?.abort()},rguarda(){const r=rd();if(r.c.some(x=>x==null))return aviso('Marque as quatro primeiras competências.');guarda(nota(r).reduce((a,b)=>a+b,0),0);aviso('Nota guardada.');pintaR()},livre(){monta(false,true)},pvolta(){const y=C.y;tela('provas');scrollTo(0,y)},pcomeca(){C={ano:PV.ano,a:PV.a,t0:Date.now(),r:Array(45).fill(''),g:'',mt:{}};gC();tela('provas')},pauto(){C.li=$('#ling')?.value||String(C.a);C.g=GABS[C.ano][C.li];C.fim=true;C.t1=Date.now();gC();tela('provas')},pman(){C.man=1;gC();tela('provas')},pcorrige(){if((C.g||'').length<45)return aviso('Faltam '+(45-(C.g||'').length)+' letras do gabarito.');C.fim=true;C.t1=Date.now();gC();tela('provas')},psai(){C=null;gC();tela('provas')},seg(){L.i++;aula()},ant(){L.i--;aula()},fecha(){if(L&&L.i===pegaA(L.id).p.length-1){(E.au=E.au||{})[L.id]=1;if(E.lp)delete E.lp[L.id];marca('a',L.id);hjv=L.hj}else hjv=0;L=null;if(G){S=G;G=null;return sessao()}tela(hjv?'hoje':'aulas')},refaz(){E.dg=[];salva();diag()},ini(){$('#mais').hidden=true;monta()},mais(){monta()},rev(){monta(true)},sai(){tela('hoje')},aula(){S.st.ver=false;sessao(true)},ver(){S.st.ver=true;sessao()},
   sei(){responde(S.st.sel)},chute(){responde(S.st.sel,true)},prox(){S.i++;S.st={};sessao(true)}};
  A[d.a]?.();
 });
