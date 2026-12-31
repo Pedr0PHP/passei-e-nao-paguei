@@ -131,6 +131,7 @@ select:focus-visible,textarea:focus-visible{outline:4px solid var(--azul);outlin
     <path d="M14 58H96V98H14Q4 98 4 78T14 58Z" fill="#1a3ccf"/><path d="M14 58H96V67H8Q10 58 14 58Z" fill="#5475f5"/><path d="M20 48H128Q134 48 134 54V60H20Z" fill="#122b9c"/>
    </g>
   </svg>
+  <div class="bv"><button class="go" data-p="1">Descobrir por onde começar</button><button class="alt" data-p="2">Escolher minha trilha</button><button class="bvf" data-v="faculdade">Faculdade ainda vale a pena?</button></div>
  </div>
  <div class="card" id="diag"></div>
 </section>
@@ -239,7 +240,7 @@ summary:focus-visible{outline:4px solid var(--sol);outline-offset:3px}details p{
 </style>
 <style>
 /* jeito de aplicativo, só no celular */
-#chf,.inst{display:none}
+#chf,.inst,.bv,.volD{display:none}
 @media(max-width:700px){
 html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}body{overscroll-behavior-y:none}
 button,summary,nav{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}button{touch-action:manipulation}
@@ -247,8 +248,8 @@ header{position:sticky;top:0;z-index:4;padding-top:env(safe-area-inset-top,0px);
 #marca{min-height:44px}
 #chf:not([hidden]){display:flex;align-items:center;gap:6px;min-height:42px;padding:3px 13px 3px 9px;border-radius:99px;background:#fff;font:800 18px/1 Rubik,sans-serif;box-shadow:0 3px 0 #c99a00}#chf .fl{width:22px}
 #troca:not([hidden]){min-height:42px;padding:3px 14px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font-size:15px;box-shadow:0 3px 0 #6b5a1c}#chf:active,#troca:active{transform:translateY(2px);box-shadow:none}
-body:not([data-t=progresso]):not([data-t=inicio]) #zera{display:none}body[data-t=progresso] #chf{display:none}
-body[data-t]:not([data-t=progresso]):not([data-t=inicio]):not([data-t=faculdade]) .nota{display:none}
+body:not([data-t=progresso]) #zera{display:none}body[data-t=progresso] #chf{display:none}
+body[data-t]:not([data-t=progresso]):not([data-t=faculdade]) .nota{display:none}
 body:has(#nav:not([hidden])) main{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}body[data-t=progresso] main{padding-bottom:10px!important}
 #nav{padding-bottom:env(safe-area-inset-bottom,0px)}#nav svg{width:26px;height:26px}
 main>section{animation:entra .2s ease-out}@keyframes entra{from{opacity:.2}to{opacity:1}}
@@ -265,13 +266,34 @@ body[data-t=sess] :is(.fim>.row,.lic>.row:last-child,.card>.row:last-child)>butt
 body[data-t=sess] :is(.fim>.go,.card>.go:last-child){inset:auto 16px calc(18px + env(safe-area-inset-bottom,0px));padding:14px;justify-content:center;border:0;background:linear-gradient(#2c50ea,var(--azul) 55%)}
 body[data-t=sess]:has(.fim>.go,.card>.go:last-child)::after{content:"";position:fixed;inset:auto 0 0;height:calc(88px + env(safe-area-inset-bottom,0px));background:#fff;border-top:2px solid #ece5cf;z-index:2}
 body[data-t=sess] .fim{scroll-margin:70px 0 110px}body[data-t=sess] #aviso{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+/* primeira abertura: boas-vindas, perguntas e escolha da trilha, uma etapa por tela */
+.volD{display:block;width:48px;height:48px;padding:0;font:700 26px/1 Rubik,sans-serif;flex:none}
+body[data-t=inicio] main{padding:0}body[data-t=inicio] #mais,body[data-t=inicio] #diag{display:none}
+body[data-t=inicio][data-p="0"] header{box-shadow:none}
+body[data-p="0"] .hero{padding-block:0;gap:0}
+body[data-p="0"] .hero>div:first-child{display:flex;flex-direction:column;min-height:calc(100dvh - 60px - env(safe-area-inset-top,0px));padding:8px 0 calc(24px + env(safe-area-inset-bottom,0px))}
+body[data-p="0"] .hero .pen{display:block;width:100%;max-height:30dvh;margin:auto 0;order:-1;padding-block:12px}body[data-p="0"] .hero h1{font-size:clamp(34px,10.6vw,46px)}
+.bv{display:grid;gap:16px;margin-top:28px}.bv .go,.bv .alt{min-height:58px;font-size:18px;width:100%}.bvf{font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+body[data-t=inicio]:is([data-p="1"],[data-p="2"]) header,body[data-t=inicio]:is([data-p="1"],[data-p="2"]) .hero>div:first-child{display:none}
+body[data-t=inicio][data-p="1"]{background:#fff}body[data-t=inicio][data-p="1"] .hero{display:block;padding:0}
+body[data-t=inicio][data-p="1"] #diag{display:block;box-shadow:none;border-radius:0;padding:0 18px calc(110px + env(safe-area-inset-bottom,0px))}
+#diag>.top{position:sticky;top:0;z-index:3;margin:0 -18px 6px;padding:calc(6px + env(safe-area-inset-top,0px)) 16px 8px 8px;background:#fff}#diag>.top .bar{max-width:none}#diag>.top .bar i{height:13px}#diag>.top .ouvir{min-height:42px;padding:4px 14px;font-size:15px}
+#diag>.fim,#diag>.row{position:fixed;inset:auto 0 0;z-index:3;margin:0;padding:12px 16px calc(18px + env(safe-area-inset-bottom,0px));background:#fff;border-top:2px solid #ece5cf}#diag>.fim>button{position:static;width:100%;min-height:54px}
+#diag>.row{display:grid;gap:14px}#diag>.row>button{width:100%;min-height:54px}
+#diag:has(>.row){padding-bottom:190px!important}#diag>.volD+p{margin-top:8vh;font-size:19px}#diag>.volD+p+h2{font-size:36px}#diag>.volD+p+h2+p{font-size:18px}
+body[data-t=inicio][data-p="2"] #inicio,body[data-t=inicio][data-p="2"] #mais .chama,body[data-t=inicio][data-p="2"] #mais>section+section{display:none}
+body[data-t=inicio][data-p="2"] #mais{display:block;padding-top:calc(6px + env(safe-area-inset-top,0px))}body[data-t=inicio][data-p="2"] .volD{margin-left:-8px}body[data-t=inicio][data-p="2"] #mais h2{font-size:32px;margin:14px 0 22px!important}body[data-t=inicio][data-p="2"] .tr .row,body[data-t=inicio][data-p="2"] .tr .alt{width:100%}.tr .alt{min-height:54px}
+#diag>.volD:first-child{margin:6px 0 0 -10px}
+@media(max-height:660px){body[data-p="0"] .hero .pen{max-height:17dvh;padding-block:4px}body[data-p="0"] .hero h1{font-size:31px}body[data-p="0"] .hero .lead{font-size:17px;margin-top:8px}.bv{gap:13px;margin-top:16px}.bv .go,.bv .alt{min-height:50px;font-size:17px;padding-inline:8px}}
+/* o que era da tela inicial fica no fim do Progresso */
+body[data-t=progresso] #mais{padding-top:10px}body[data-t=progresso] #mais :is(.volD,h2:first-of-type:not(.band h2),.duas){display:none}body[data-t=progresso] #mais>section:first-child{padding-bottom:34px!important}body[data-t=progresso] #mais .chama{margin-top:14px}body[data-t=progresso] .nota{padding-bottom:130px}
 body[data-t=sess] .sess>.card:first-child{padding-top:calc(34px + env(safe-area-inset-top,0px))}.crono{top:calc(66px + env(safe-area-inset-top,0px))}
 .inst{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px;align-items:center}.inst svg{width:52px;grid-row:1}.inst p{grid-column:1/-1;margin-top:8px;font-size:16px}.inst .row{grid-column:1/-1;margin-top:12px}.inst b{white-space:nowrap}
 }
 </style>
 <div id="mais">
  <section class="wrap" style="padding-bottom:44px">
-  <h2 style="margin-bottom:16px">Já sabe por onde quer começar?</h2>
+  <button class="volD" data-p="0" aria-label="Voltar">←</button><h2 style="margin-bottom:16px">Já sabe por onde quer começar?</h2>
   <div class="duas">
    <div class="tr a"><h3>Trilha Base</h3><p>Interpretação, português e matemática desde o começo, com miniaula antes de cada questão.</p><div class="row"><button class="alt" data-tr="base">Começar pela Base</button></div></div>
    <div class="tr b"><h3>Trilha Prova</h3><p>Questões reais do ENEM de 2025 e 2026, das médias às difíceis, com resolução. Para quem já sabe o básico.</p><button class="alt" data-tr="prova">Ir para a Prova</button></div>
@@ -1408,15 +1430,17 @@ const barra=(n,t)=>`<div class="bar" role="img" aria-label="Questão ${n+1} de $
 const bOuvir=`<button class="ouvir" data-a="ouvir">${SOM}Ouvir</button>`;
 
 /* diagnóstico */
+const volD=`<button class="volD" data-p="0" aria-label="Voltar">✕</button>`;
+function passoI(n){document.body.dataset.p=n;if(n)prendeV();corBarra();scrollTo(0,0)}
 function diag(){
  topo();
  const n=E.dg.length,el=$('#diag');
  if(n<DIAG.length){const q=DIAG[n];
-  el.innerHTML=fz(`<div class="top">${barra(n,5)}${bOuvir}</div>${obj(q)}<p class="per">${q.p}</p>${ops(q,{})}<div class="fim"><button class="alt" data-o="-1">Não sei</button></div>`);
+  el.innerHTML=fz(`<div class="top">${volD}${barra(n,5)}${bOuvir}</div>${obj(q)}<p class="per">${q.p}</p>${ops(q,{})}<div class="fim"><button class="alt" data-o="-1">Não sei</button></div>`);
   if(voz)fala(leQ(q));return}
  const c=E.dg.filter((r,i)=>r===DIAG[i].c).length,r=c>=4?'prova':'base',o=r==='base'?'prova':'base';
  const m=r==='base'?'Vamos firmar interpretação, português e matemática primeiro. Cada assunto vem com uma miniaula.':'Você já tem a base. Dá para treinar direto com questões reais.';
- el.innerHTML=`<p>Você acertou ${c} de 5.</p><h2 style="margin:8px 0 12px">Comece pela ${NOME[r]}</h2><p style="margin-bottom:18px">${m} É só uma sugestão, e você pode trocar quando quiser.</p><div class="row"><button class="go" data-tr="${r}">Começar agora</button><button class="alt" data-tr="${o}">Prefiro a ${NOME[o]}</button></div><button data-a="refaz" style="text-decoration:underline;margin-top:8px;padding:0">Refazer as perguntas</button>`;
+ el.innerHTML=`${volD}<p>Você acertou ${c} de 5.</p><h2 style="margin:8px 0 12px">Comece pela ${NOME[r]}</h2><p style="margin-bottom:18px">${m} É só uma sugestão, e você pode trocar quando quiser.</p><div class="row"><button class="go" data-tr="${r}">Começar agora</button><button class="alt" data-tr="${o}">Prefiro a ${NOME[o]}</button></div><button data-a="refaz" style="text-decoration:underline;margin-top:8px;padding:0">Refazer as perguntas</button>`;
  if(voz)fala(`Comece pela ${NOME[r]}. ${m}`);
 }
 
@@ -1786,18 +1810,19 @@ function topo(){const q=E.tr&&sequencia(),c=$('#chf');c.hidden=!E.tr;if(q){c.inn
 function nav(v){document.body.dataset.t=v||'sess';if(v!=='hoje'&&v!=='inicio')prendeV();corBarra();document.body.classList.toggle('claro',!['inicio','hoje','faculdade'].includes(v));$('#nav').hidden=!E.tr||!v||v==='inicio'||v==='faculdade';document.querySelectorAll('#nav button').forEach(b=>b.dataset.v===(v==='redacao'?'aulas':v==='plano'?'hoje':v)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 function tela(v,foco=true){
  S=G=L=null;clearInterval(tk);if(v==='trilha'||v==='revisao')v='progresso';if(!V[v]||(!E.tr&&!LIVRE.includes(v)))v='inicio';
- $('#mais').hidden=v!=='inicio';topo();
- if(v==='inicio'){app.replaceChildren(INI);diag()}else V[v]();
+ if(cel()&&E.tr&&v==='inicio')v=document.body.dataset.t==='faculdade'?'progresso':'hoje';
+ $('#mais').hidden=v!=='inicio'&&!(cel()&&v==='progresso');topo();
+ if(v==='inicio'){app.replaceChildren(INI);diag();document.body.dataset.p=E.dg.length?1:0}else delete document.body.dataset.p;if(v==='inicio'){}else V[v]();
  nav(v);if(location.hash.slice(1)!==v&&(location.hash||v!=='inicio'))history.replaceState(history.state,'','#'+v);
  if(foco){scrollTo(0,0);$('main h1')?.focus({preventScroll:true})}
 }
 /* no celular, o botão voltar do aparelho sai da questão ou da aba em vez de fechar o site */
 const cel=()=>matchMedia('(max-width:700px)').matches, noApp=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
 function prendeV(){if(cel()&&!history.state?.g)try{history.pushState({g:1},'',location.href)}catch{}}
-addEventListener('popstate',()=>{if(!cel()||!E.tr||history.state?.g)return;const t=document.body.dataset.t;if(t==='hoje'||t==='inicio')return;cala();
+addEventListener('popstate',()=>{if(!cel()||history.state?.g)return;const t=document.body.dataset.t;if(t==='inicio'){cala();return passoI(0)}if(t==='hoje')return;cala();if(!E.tr)return tela('inicio');
  if(L&&G){S=G;G=L=null;return sessao(true)}
  tela(L&&!L.hj?'aulas':'hoje')});
-const corBarra=()=>{const m=$('meta[name=theme-color]');if(m)m.content=cel()&&document.body.dataset.t==='sess'?'#ffffff':'#ffd01f'};
+const corBarra=()=>{const m=$('meta[name=theme-color]');if(m)m.content=cel()&&(document.body.dataset.t==='sess'||document.body.dataset.p==='1')?'#ffffff':'#ffd01f'};
 /* convite para instalar: só no site no ar, que tem o manifesto */
 let pedeI=null;const podeI=()=>{try{return!!$('link[rel=manifest]')&&cel()&&!noApp()&&localStorage.getItem('pnp-inst')!=='nao'}catch{return false}};
 const iOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
@@ -1822,11 +1847,12 @@ document.addEventListener('click',ev=>{
  if(x.id==='marca')return tela('inicio');
  if(x.id==='zera'){if(x.dataset.c){delete x.dataset.c;x.textContent='Recomeçar';return zera()}x.dataset.c=1;x.textContent='Apagar tudo?';aviso('Toque de novo para apagar seu progresso deste aparelho.');clearTimeout(tZ);tZ=setTimeout(()=>{delete x.dataset.c;x.textContent='Recomeçar'},5000);return}
  if(x.id==='troca')return escolhe(E.tr==='base'?'prova':'base');
+ if(d.p!=null)return passoI(+d.p);
  if(d.tr)return escolhe(d.tr);
  if(d.v)return tela(d.v);
  if(d.m){const i=parseInt(d.m),l=d.m.slice(-1);C.r[i]=C.r[i]===l?'':l;gC();x.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===i+C.r[i]));$('#feitas').textContent=C.r.filter(Boolean).length+' de 45';return}
  if(d.o!=null){const i=+d.o;
-  if(!S){E.dg.push(i);salva();diag();return}
+  if(!S){E.dg.push(i);salva();diag();if(cel())scrollTo(0,0);return}
   if(E.tr==='base')return responde(i);
   S.st.sel=i;sessao();return $(`[data-o="${i}"]`)?.focus({preventScroll:true})}
  const A={async insta(){const p=pedeI;pedeI=null;await p?.prompt();$('#inst')?.remove()},ninst(){try{localStorage.setItem('pnp-inst','nao')}catch{}$('#inst')?.remove()},plok(){E.pl={n:PL.g==='ns'?'':PL.n.trim().slice(0,60),g:PL.g,d:[...PL.d].sort(),m:PL.m};PL=null;salva();aviso('Sua semana está pronta.');tela('hoje')},rfiz(){marca('r');tela('hoje')},rcor(){const r=rd();if(nPal(r.x)<20)return aviso('Escreva pelo menos um parágrafo antes de conferir.');r.f=1;if(E.pl&&nl(r.x)>3)marca('r');salva();redacao();$('#rconf').scrollIntoView({block:'start'});$('#rconf h2').focus({preventScroll:true})},rcop(){copiaR()},rcl(){pedeCl()},rpara(){clP?.abort()},rguarda(){const r=rd();if(r.c.some(x=>x==null))return aviso('Marque as quatro primeiras competências.');guarda(nota(r).reduce((a,b)=>a+b,0),0);aviso('Nota guardada.');pintaR()},livre(){monta(false,true)},pvolta(){const y=C.y;tela('provas');scrollTo(0,y)},pcomeca(){C={ano:PV.ano,a:PV.a,t0:Date.now(),r:Array(45).fill(''),g:'',mt:{}};gC();tela('provas')},pauto(){C.li=$('#ling')?.value||String(C.a);C.g=GABS[C.ano][C.li];C.fim=true;C.t1=Date.now();gC();tela('provas')},pman(){C.man=1;gC();tela('provas')},pcorrige(){if((C.g||'').length<45)return aviso('Faltam '+(45-(C.g||'').length)+' letras do gabarito.');C.fim=true;C.t1=Date.now();gC();tela('provas')},psai(){C=null;gC();tela('provas')},seg(){L.i++;aula()},ant(){L.i--;aula()},fecha(){if(L&&L.i===pegaA(L.id).p.length-1){(E.au=E.au||{})[L.id]=1;if(E.lp)delete E.lp[L.id];marca('a',L.id);hjv=L.hj}else hjv=0;L=null;if(G){S=G;G=null;return sessao()}tela(hjv?'hoje':'aulas')},refaz(){E.dg=[];salva();diag()},ini(){$('#mais').hidden=true;monta()},mais(){monta()},rev(){monta(true)},sai(){tela('hoje')},aula(){S.st.ver=false;sessao(true)},ver(){S.st.ver=true;sessao()},
