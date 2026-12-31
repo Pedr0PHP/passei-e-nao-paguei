@@ -131,8 +131,19 @@ select:focus-visible,textarea:focus-visible{outline:4px solid var(--azul);outlin
     <path d="M14 58H96V98H14Q4 98 4 78T14 58Z" fill="#1a3ccf"/><path d="M14 58H96V67H8Q10 58 14 58Z" fill="#5475f5"/><path d="M20 48H128Q134 48 134 54V60H20Z" fill="#122b9c"/>
    </g>
   </svg>
-  <div class="bv"><button class="go" data-p="1">Descobrir por onde começar</button><button class="alt" data-p="2">Escolher minha trilha</button><button class="bvf" data-v="faculdade">Faculdade ainda vale a pena?</button></div>
  </div>
+ <div id="apres"><div class="tri" tabindex="0" aria-label="Apresentação">
+  <div class="sl"><svg class="ar" viewBox="0 0 460 150" aria-hidden="true">
+   <g transform="rotate(-9 230 75)">
+    <path d="M30 98H412L444 108 412 118H30Z" fill="#e0a900"/>
+    <path d="M52 62H350V94H52Z" fill="#fff"/><path d="M52 62H350V72H52Z" fill="#eef2ff"/><path d="M52 75H362V82H52Z" fill="#1a3ccf"/>
+    <path d="M350 62 392 71V85L350 94Z" fill="#f0d9a0"/><path d="M350 62 392 71V76L350 70Z" fill="#fff3cf"/><path d="M392 73 412 78 392 83Z" fill="#6c6b66"/>
+    <path d="M14 58H96V98H14Q4 98 4 78T14 58Z" fill="#1a3ccf"/><path d="M14 58H96V67H8Q10 58 14 58Z" fill="#5475f5"/><path d="M20 48H128Q134 48 134 54V60H20Z" fill="#122b9c"/>
+   </g>
+  </svg><h2>Como entrar na faculdade sem pagar cursinho</h2><p>Estude para o ENEM um pouco por dia, pelo celular. É de graça.</p></div>
+  <div class="sl"><svg class="ar" viewBox="0 0 300 200" aria-hidden="true"><rect x="42" y="34" width="216" height="158" rx="20" fill="#d79d00"/><rect x="42" y="22" width="216" height="158" rx="20" fill="#d8cba0"/><rect x="42" y="12" width="216" height="158" rx="20" fill="#fff"/><rect x="62" y="32" width="120" height="11" rx="5" fill="#1b1608"/><rect x="62" y="58" width="176" height="28" rx="9" fill="#fff" stroke="#cfc7ab" stroke-width="3"/><circle cx="78" cy="72" r="6" fill="#cfc7ab"/><rect x="92" y="68" width="92" height="8" rx="4" fill="#cfc7ab"/><rect x="62" y="98" width="176" height="28" rx="9" fill="#1a3ccf"/><path d="m72 112 5 5 9-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="96" y="108" width="112" height="8" rx="4" fill="#fff"/><rect x="62" y="138" width="60" height="16" rx="8" fill="#ffd01f"/></svg><h2>5 questões por vez</h2><p>Uns 10 minutos. A resposta vem na hora, com o porquê do erro. O que você errou volta outro dia.</p></div>
+  <div class="sl"><span id="apf"></span><h2>Acenda sua chama</h2><p>Cada dia de estudo faz a chama crescer. Faltou um dia? Ela espera você.</p></div>
+ </div><div class="apb"><div class="pts" aria-hidden="true"><i class="f"></i><i></i><i></i></div><button class="go" data-ap="1">Continuar</button><button data-ap="0" class="pula">Pular</button></div></div>
  <div class="card" id="diag"></div>
 </section>
 </main>
@@ -240,7 +251,7 @@ summary:focus-visible{outline:4px solid var(--sol);outline-offset:3px}details p{
 </style>
 <style>
 /* jeito de aplicativo, só no celular */
-#chf,.inst,.bv,.volD{display:none}
+#chf,.inst,.volD,#apres,.esc{display:none}
 @media(max-width:700px){
 html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}body{overscroll-behavior-y:none}
 button,summary,nav{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}button{touch-action:manipulation}
@@ -269,12 +280,16 @@ body[data-t=sess] .fim{scroll-margin:70px 0 110px}body[data-t=sess] #aviso{botto
 /* primeira abertura: boas-vindas, perguntas e escolha da trilha, uma etapa por tela */
 .volD{display:block;width:48px;height:48px;padding:0;font:700 26px/1 Rubik,sans-serif;flex:none}
 body[data-t=inicio] main{padding:0}body[data-t=inicio] #mais,body[data-t=inicio] #diag{display:none}
-body[data-t=inicio][data-p="0"] header{box-shadow:none}
-body[data-p="0"] .hero{padding-block:0;gap:0}
-body[data-p="0"] .hero>div:first-child{display:flex;flex-direction:column;min-height:calc(100dvh - 60px - env(safe-area-inset-top,0px));padding:8px 0 calc(24px + env(safe-area-inset-bottom,0px))}
-body[data-p="0"] .hero .pen{display:block;width:100%;max-height:30dvh;margin:auto 0;order:-1;padding-block:12px}body[data-p="0"] .hero h1{font-size:clamp(34px,10.6vw,46px)}
-.bv{display:grid;gap:16px;margin-top:28px}.bv .go,.bv .alt{min-height:58px;font-size:18px;width:100%}.bvf{font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:44px}
-body[data-t=inicio]:is([data-p="1"],[data-p="2"]) header,body[data-t=inicio]:is([data-p="1"],[data-p="2"]) .hero>div:first-child{display:none}
+body[data-t=inicio] header,body[data-t=inicio] .hero>div:first-child{display:none}
+body[data-t=inicio][data-p="0"] .hero{display:block;padding:0;max-width:none}
+body[data-t=inicio][data-p="0"] #apres{display:flex;flex-direction:column;height:100dvh;padding-top:env(safe-area-inset-top,0px)}
+.tri{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;outline:0}.tri::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding:20px 26px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow-y:auto}
+.sl .ar,#apf{display:block;width:100%;max-width:330px;max-height:36dvh;margin-bottom:34px}#apf .fl{width:auto;height:min(30dvh,230px);margin:auto}
+.sl h2{font-size:clamp(30px,9.4vw,42px);line-height:1.08}.sl p{font-size:19px;line-height:1.45;margin-top:14px;max-width:30ch}
+.apb{padding:6px 20px calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:10px;text-align:center}.apb .go{min-height:58px;font-size:19px}.pula{font-weight:700;min-height:44px}
+.pts{display:flex;gap:9px;justify-content:center;margin-bottom:12px}.pts i{width:10px;height:10px;border-radius:9px;background:#c99a00;transition:width .2s}.pts i.f{width:28px;background:var(--ink)}
+.so-pc{display:none}body[data-t=inicio][data-p="2"] .esc{display:block;padding-top:18px}.esc .go{width:100%;min-height:58px;font-size:19px}.esc p{margin:22px 0 16px}
 body[data-t=inicio][data-p="1"]{background:#fff}body[data-t=inicio][data-p="1"] .hero{display:block;padding:0}
 body[data-t=inicio][data-p="1"] #diag{display:block;box-shadow:none;border-radius:0;padding:0 18px calc(110px + env(safe-area-inset-bottom,0px))}
 #diag>.top{position:sticky;top:0;z-index:3;margin:0 -18px 6px;padding:calc(6px + env(safe-area-inset-top,0px)) 16px 8px 8px;background:#fff}#diag>.top .bar{max-width:none}#diag>.top .bar i{height:13px}#diag>.top .ouvir{min-height:42px;padding:4px 14px;font-size:15px}
@@ -282,18 +297,18 @@ body[data-t=inicio][data-p="1"] #diag{display:block;box-shadow:none;border-radiu
 #diag>.row{display:grid;gap:14px}#diag>.row>button{width:100%;min-height:54px}
 #diag:has(>.row){padding-bottom:190px!important}#diag>.volD+p{margin-top:8vh;font-size:19px}#diag>.volD+p+h2{font-size:36px}#diag>.volD+p+h2+p{font-size:18px}
 body[data-t=inicio][data-p="2"] #inicio,body[data-t=inicio][data-p="2"] #mais .chama,body[data-t=inicio][data-p="2"] #mais>section+section{display:none}
-body[data-t=inicio][data-p="2"] #mais{display:block;padding-top:calc(6px + env(safe-area-inset-top,0px))}body[data-t=inicio][data-p="2"] .volD{margin-left:-8px}body[data-t=inicio][data-p="2"] #mais h2{font-size:32px;margin:14px 0 22px!important}body[data-t=inicio][data-p="2"] .tr .row,body[data-t=inicio][data-p="2"] .tr .alt{width:100%}.tr .alt{min-height:54px}
+body[data-t=inicio][data-p="2"] #mais{display:block;padding-top:calc(6px + env(safe-area-inset-top,0px))}body[data-t=inicio][data-p="2"] .esc h2{font-size:34px;margin:14px 0 22px}#marca{pointer-events:none}body[data-t=inicio][data-p="2"] .tr .row,body[data-t=inicio][data-p="2"] .tr .alt{width:100%}.tr .alt{min-height:54px}
 #diag>.volD:first-child{margin:6px 0 0 -10px}
-@media(max-height:660px){body[data-p="0"] .hero .pen{max-height:17dvh;padding-block:4px}body[data-p="0"] .hero h1{font-size:31px}body[data-p="0"] .hero .lead{font-size:17px;margin-top:8px}.bv{gap:13px;margin-top:16px}.bv .go,.bv .alt{min-height:50px;font-size:17px;padding-inline:8px}}
+@media(max-height:660px){.sl .ar,#apf{max-height:27dvh;margin-bottom:16px}#apf .fl{height:24dvh}.sl h2{font-size:29px}.sl p{font-size:17px;margin-top:10px}.apb .go{min-height:52px}.pts{margin-bottom:6px}}
 /* o que era da tela inicial fica no fim do Progresso */
-body[data-t=progresso] #mais{padding-top:10px}body[data-t=progresso] #mais :is(.volD,h2:first-of-type:not(.band h2),.duas){display:none}body[data-t=progresso] #mais>section:first-child{padding-bottom:34px!important}body[data-t=progresso] #mais .chama{margin-top:14px}body[data-t=progresso] .nota{padding-bottom:130px}
+body[data-t=progresso] #mais{padding-top:10px}body[data-t=progresso] #mais :is(.esc,.duas){display:none}body[data-t=progresso] #mais>section:first-child{padding-bottom:34px!important}body[data-t=progresso] #mais .chama{margin-top:14px}body[data-t=progresso] .nota{padding-bottom:130px}
 body[data-t=sess] .sess>.card:first-child{padding-top:calc(34px + env(safe-area-inset-top,0px))}.crono{top:calc(66px + env(safe-area-inset-top,0px))}
 .inst{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px;align-items:center}.inst svg{width:52px;grid-row:1}.inst p{grid-column:1/-1;margin-top:8px;font-size:16px}.inst .row{grid-column:1/-1;margin-top:12px}.inst b{white-space:nowrap}
 }
 </style>
 <div id="mais">
  <section class="wrap" style="padding-bottom:44px">
-  <button class="volD" data-p="0" aria-label="Voltar">←</button><h2 style="margin-bottom:16px">Já sabe por onde quer começar?</h2>
+  <div class="esc"><h2>Por onde você quer começar?</h2><button class="go" data-p="1">Responder 5 perguntas</button><p>O site sugere a trilha certa para você. Se preferir, escolha direto:</p></div><h2 class="so-pc" style="margin-bottom:16px">Já sabe por onde quer começar?</h2>
   <div class="duas">
    <div class="tr a"><h3>Trilha Base</h3><p>Interpretação, português e matemática desde o começo, com miniaula antes de cada questão.</p><div class="row"><button class="alt" data-tr="base">Começar pela Base</button></div></div>
    <div class="tr b"><h3>Trilha Prova</h3><p>Questões reais do ENEM de 2025 e 2026, das médias às difíceis, com resolução. Para quem já sabe o básico.</p><button class="alt" data-tr="prova">Ir para a Prova</button></div>
@@ -1430,8 +1445,13 @@ const barra=(n,t)=>`<div class="bar" role="img" aria-label="Questão ${n+1} de $
 const bOuvir=`<button class="ouvir" data-a="ouvir">${SOM}Ouvir</button>`;
 
 /* diagnóstico */
-const volD=`<button class="volD" data-p="0" aria-label="Voltar">✕</button>`;
-function passoI(n){document.body.dataset.p=n;if(n)prendeV();corBarra();scrollTo(0,0)}
+const volD=`<button class="volD" data-p="2" aria-label="Voltar">✕</button>`;
+/* apresentação do celular: aparece uma vez; depois a pessoa cai direto na escolha da trilha */
+let viuA=false;const viu=()=>{try{return viuA||localStorage.getItem('pnp-viu')==='1'}catch{return viuA}};
+function passoI(n){document.body.dataset.p=n;if(n){viuA=true;if(cel())try{localStorage.setItem('pnp-viu','1')}catch{}}if(n===1)prendeV();if(!n)$('#apf').innerHTML=flama(true,3);corBarra();scrollTo(0,0)}
+{const t=$('.tri'),n=()=>Math.round(t.scrollLeft/(t.clientWidth||1));
+ t.addEventListener('scroll',()=>{const k=n();document.querySelectorAll('.pts i').forEach((e,i)=>e.classList.toggle('f',i===k));$('[data-ap="1"]').textContent=k===2?'Começar':'Continuar'},{passive:true});
+ $('.apb').addEventListener('click',e=>{const b=e.target.closest('[data-ap]');if(!b)return;e.stopPropagation();b.dataset.ap==='0'||n()>=2?passoI(2):t.scrollTo({left:(n()+1)*t.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})}
 function diag(){
  topo();
  const n=E.dg.length,el=$('#diag');
@@ -1806,20 +1826,20 @@ function busca(v){
 let tR;document.addEventListener('input',e=>{if(e.target.id==='bus')return busca(e.target.value);if(e.target.id==='plc'){PL.n=e.target.value;PL.g=achaG(PL.n);$('#plg').innerHTML=plG();$('#plns').setAttribute('aria-pressed',false);plB();return}if(e.target.id==='rtx'){const r=rd();r.x=e.target.value;$('#rct').textContent=contaR();clearTimeout(tR);tR=setTimeout(salva,400);return}if(e.target.id==='gab'){C.g=letras(e.target.value);gC();$('#gct').textContent=C.g.length+' de 45 letras'}});
 document.addEventListener('change',e=>{const ds=e.target.dataset||{};if(e.target.id==='plgs'){PL.g=e.target.value;plB();return}if(e.target.id==='rtema'){const r=rd();r.t=+e.target.value;clR=null;clE='';salva();pintaR();$('#rtema').focus({preventScroll:true});return}if(ds.rc||ds.rp){const r=rd();ds.rc?r.c[+ds.rc]=+e.target.value:r.p[+ds.rp]=+e.target.checked;salva();const v=nota(r);v.forEach((x,i)=>$('#rv'+i).textContent=i<4&&r.c[i]==null?'':x);$('#rtot').textContent=v.reduce((a,b)=>a+b,0);$('#rtx2').textContent=r.c.every(x=>x!=null)?'de 1.000, na sua avaliação':'Marque as quatro primeiras para fechar a nota';$('#rdic').innerHTML=dicR(r);return}const ff=e.target.dataset?.f;if(ff){F[ff]=e.target.value;return}if(e.target.id==='pano'){PV.ano=e.target.value;const y=scrollY;provas();scrollTo(0,y);$('#pano').focus({preventScroll:true});return}const k=e.target.dataset?.e;if(k!=null){if(e.target.value==='')delete C.mt[k];else C.mt[k]=+e.target.value;gC();const y=scrollY;provas();scrollTo(0,y);$('#e'+k)?.focus({preventScroll:true})}});
 const V={hoje,aulas,provas,progresso,faculdade,redacao,plano}, LIVRE=['faculdade'];
-function topo(){const q=E.tr&&sequencia(),c=$('#chf');c.hidden=!E.tr;if(q){c.innerHTML=flama(q.n&&(q.hoje||!q.vale),q.n).replace(' on"','"')+q.n;c.setAttribute('aria-label',plural(q.n)+' de sequência')}$('#marca span').textContent=E.tr?'Início':'Passei e Não Paguei';$('#zera').hidden=!E.tr&&!E.dg.length;const t=$('#troca');t.hidden=!E.tr;if(E.tr)t.textContent=E.tr==='base'?'Ver Prova':'Ver Base'}
+function topo(){const q=E.tr&&sequencia(),c=$('#chf');c.hidden=!E.tr;if(q){c.innerHTML=flama(q.n&&(q.hoje||!q.vale),q.n).replace(' on"','"')+q.n;c.setAttribute('aria-label',plural(q.n)+' de sequência')}$('#marca span').textContent=E.tr?(cel()?'Passei':'Início'):'Passei e Não Paguei';$('#zera').hidden=!E.tr&&!E.dg.length;const t=$('#troca');t.hidden=!E.tr;if(E.tr)t.textContent=E.tr==='base'?'Ver Prova':'Ver Base'}
 function nav(v){document.body.dataset.t=v||'sess';if(v!=='hoje'&&v!=='inicio')prendeV();corBarra();document.body.classList.toggle('claro',!['inicio','hoje','faculdade'].includes(v));$('#nav').hidden=!E.tr||!v||v==='inicio'||v==='faculdade';document.querySelectorAll('#nav button').forEach(b=>b.dataset.v===(v==='redacao'?'aulas':v==='plano'?'hoje':v)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 function tela(v,foco=true){
  S=G=L=null;clearInterval(tk);if(v==='trilha'||v==='revisao')v='progresso';if(!V[v]||(!E.tr&&!LIVRE.includes(v)))v='inicio';
  if(cel()&&E.tr&&v==='inicio')v=document.body.dataset.t==='faculdade'?'progresso':'hoje';
  $('#mais').hidden=v!=='inicio'&&!(cel()&&v==='progresso');topo();
- if(v==='inicio'){app.replaceChildren(INI);diag();document.body.dataset.p=E.dg.length?1:0}else delete document.body.dataset.p;if(v==='inicio'){}else V[v]();
+ if(v==='inicio'){app.replaceChildren(INI);diag();passoI(E.dg.length?1:viu()?2:0)}else delete document.body.dataset.p;if(v==='inicio'){}else V[v]();
  nav(v);if(location.hash.slice(1)!==v&&(location.hash||v!=='inicio'))history.replaceState(history.state,'','#'+v);
  if(foco){scrollTo(0,0);$('main h1')?.focus({preventScroll:true})}
 }
 /* no celular, o botão voltar do aparelho sai da questão ou da aba em vez de fechar o site */
 const cel=()=>matchMedia('(max-width:700px)').matches, noApp=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
 function prendeV(){if(cel()&&!history.state?.g)try{history.pushState({g:1},'',location.href)}catch{}}
-addEventListener('popstate',()=>{if(!cel()||history.state?.g)return;const t=document.body.dataset.t;if(t==='inicio'){cala();return passoI(0)}if(t==='hoje')return;cala();if(!E.tr)return tela('inicio');
+addEventListener('popstate',()=>{if(!cel()||history.state?.g)return;const t=document.body.dataset.t;if(t==='inicio'){cala();return passoI(2)}if(t==='hoje')return;cala();if(!E.tr)return tela('inicio');
  if(L&&G){S=G;G=L=null;return sessao(true)}
  tela(L&&!L.hj?'aulas':'hoje')});
 const corBarra=()=>{const m=$('meta[name=theme-color]');if(m)m.content=cel()&&(document.body.dataset.t==='sess'||document.body.dataset.p==='1')?'#ffffff':'#ffd01f'};
@@ -1844,6 +1864,7 @@ document.addEventListener('click',ev=>{
  if(d.pm){PL.m=+d.pm;document.querySelectorAll('[data-pm]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.pm===PL.m));plB();return}
  if(d.a==='ouvir'){voz=true;const q=S?atual():DIAG[E.dg.length];if(q.g&&!S.st.fim)return falaL(q);return fala(S&&naAula(q)?leA(q.a):leQ(q)+(S?.st.fim?' '+q.e:''))}
  cala();
+ if(x.id==='marca'&&cel())return;
  if(x.id==='marca')return tela('inicio');
  if(x.id==='zera'){if(x.dataset.c){delete x.dataset.c;x.textContent='Recomeçar';return zera()}x.dataset.c=1;x.textContent='Apagar tudo?';aviso('Toque de novo para apagar seu progresso deste aparelho.');clearTimeout(tZ);tZ=setTimeout(()=>{delete x.dataset.c;x.textContent='Recomeçar'},5000);return}
  if(x.id==='troca')return escolhe(E.tr==='base'?'prova':'base');
