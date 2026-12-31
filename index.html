@@ -2,7 +2,7 @@
 <html lang="pt-BR" class="d3">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Passei e Não Paguei</title>
 <meta name="description" content="Estude para o ENEM um pouco por dia, de graça. Aulas, questões reais, simulado e redação.">
 <meta name="robots" content="noindex">
@@ -10,6 +10,11 @@
 <meta property="og:title" content="Passei e Não Paguei">
 <meta property="og:description" content="Estude para o ENEM um pouco por dia, de graça.">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Passei">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Patrick+Hand&family=Rubik:wght@700;800&display=swap">
 <style>
 :root{--sol:#ffd01f;--sol2:#f2b900;--ink:#1b1608;--azul:#1a3ccf;--azul2:#dfe6ff;--tom:#c9330f;--tom2:#ffe3da;--pap:#fff}
@@ -44,7 +49,7 @@ main{padding-bottom:44px}
 .pen{display:none}
 @media(min-width:860px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:52px;align-items:center;padding-block:36px 64px}.pen{display:block;width:100%;margin-top:34px}}
 </style>
-<header><div class="wrap"><button id="marca"><i></i><span>Passei e Não Paguei</span></button><div class="row" style="gap:12px;flex-wrap:nowrap;flex:none;font-size:16px"><button id="troca" hidden></button><button id="zera" hidden>Recomeçar</button></div></div></header>
+<header><div class="wrap"><button id="marca"><i></i><span>Passei e Não Paguei</span></button><div class="row" style="gap:12px;flex-wrap:nowrap;flex:none;font-size:16px"><button id="chf" data-v="hoje" hidden></button><button id="troca" hidden></button><button id="zera" hidden>Recomeçar</button></div></div></header>
 
 <style>
 /* questão */
@@ -231,6 +236,38 @@ summary:focus-visible{outline:4px solid var(--sol);outline-offset:3px}details p{
 .d3 .vale details{background:#fff;color:var(--ink);border:0!important;border-radius:16px;padding:0 18px;margin-bottom:20px;box-shadow:0 7px 0 #a9b8f3,0 13px 0 -1px #112a96;transition:transform .08s,box-shadow .08s}.d3 .vale details:has(>summary:active){transform:translateY(5px);box-shadow:0 2px 0 #a9b8f3,0 7px 0 -1px #112a96}
 .d3 .vale details a{color:var(--azul)}.d3 .vale summary{min-height:60px}.d3 .vale summary::after{color:var(--azul)}.d3 .vale details[open]{padding-bottom:6px}
 .d3 .sal i{height:22px;border-radius:7px;background:#b9c7fa;box-shadow:0 6px 0 #7389e0,0 11px 0 -1px #112a96;margin:8px 0 14px}.d3 .sal .m i{background:var(--sol);box-shadow:0 6px 0 #b98a00,0 11px 0 -1px #112a96}
+</style>
+<style>
+/* jeito de aplicativo, só no celular */
+#chf,.inst{display:none}
+@media(max-width:700px){
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}body{overscroll-behavior-y:none}
+button,summary,nav{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}button{touch-action:manipulation}
+header{position:sticky;top:0;z-index:4;padding-top:env(safe-area-inset-top,0px);box-shadow:0 3px 0 #e3b400}header .wrap{padding-block:8px;min-height:60px}
+#marca{min-height:44px}
+#chf:not([hidden]){display:flex;align-items:center;gap:6px;min-height:42px;padding:3px 13px 3px 9px;border-radius:99px;background:#fff;font:800 18px/1 Rubik,sans-serif;box-shadow:0 3px 0 #c99a00}#chf .fl{width:22px}
+#troca:not([hidden]){min-height:42px;padding:3px 14px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font-size:15px;box-shadow:0 3px 0 #6b5a1c}#chf:active,#troca:active{transform:translateY(2px);box-shadow:none}
+body:not([data-t=progresso]):not([data-t=inicio]) #zera{display:none}body[data-t=progresso] #chf{display:none}
+body[data-t]:not([data-t=progresso]):not([data-t=inicio]):not([data-t=faculdade]) .nota{display:none}
+body:has(#nav:not([hidden])) main{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}body[data-t=progresso] main{padding-bottom:10px!important}
+#nav{padding-bottom:env(safe-area-inset-bottom,0px)}#nav svg{width:26px;height:26px}
+main>section{animation:entra .2s ease-out}@keyframes entra{from{opacity:.2}to{opacity:1}}
+/* questão e aula em tela cheia */
+body[data-t=sess]{background:#fff}body[data-t=sess] header{display:none}
+body[data-t=sess] main{padding:0 0 calc(118px + env(safe-area-inset-bottom,0px))}
+body[data-t=sess] .sess{padding:0}
+body[data-t=sess] .sess>.top{position:sticky;top:0;z-index:3;margin:0;padding:calc(6px + env(safe-area-inset-top,0px)) 18px 6px 8px;background:#fff;gap:6px}
+body[data-t=sess] .sess>.top .bar{max-width:none}body[data-t=sess] .sess>.top .bar i{height:13px}
+body[data-t=sess] .sess>.top>button{order:-1;width:48px;height:48px;padding:0;font-size:0;text-decoration:none!important}body[data-t=sess] .sess>.top>button::before{content:"\2715";font:700 22px/1 Rubik,sans-serif}
+body[data-t=sess] .sess>.card{box-shadow:none!important;border-radius:0;margin:0!important;padding:10px 18px 18px}
+body[data-t=sess] :is(.fim>.row,.fim>.go,.lic>.row:last-child,.card>.row:last-child,.card>.go:last-child){position:fixed;inset:auto 0 0;z-index:3;margin:0!important;padding:12px 16px calc(18px + env(safe-area-inset-bottom,0px));background:#fff;border-top:2px solid #ece5cf;display:flex;flex-wrap:nowrap;gap:12px}
+body[data-t=sess] :is(.fim>.row,.lic>.row:last-child,.card>.row:last-child)>button{flex:1 1 0;min-height:54px;padding-inline:8px;line-height:1.15}body[data-t=sess] .lic>.row:last-child>.alt{flex:0 0 38%}
+body[data-t=sess] :is(.fim>.go,.card>.go:last-child){inset:auto 16px calc(18px + env(safe-area-inset-bottom,0px));padding:14px;justify-content:center;border:0;background:linear-gradient(#2c50ea,var(--azul) 55%)}
+body[data-t=sess]:has(.fim>.go,.card>.go:last-child)::after{content:"";position:fixed;inset:auto 0 0;height:calc(88px + env(safe-area-inset-bottom,0px));background:#fff;border-top:2px solid #ece5cf;z-index:2}
+body[data-t=sess] .fim{scroll-margin:70px 0 110px}body[data-t=sess] #aviso{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+body[data-t=sess] .sess>.card:first-child{padding-top:calc(34px + env(safe-area-inset-top,0px))}.crono{top:calc(66px + env(safe-area-inset-top,0px))}
+.inst{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px;align-items:center}.inst svg{width:52px;grid-row:1}.inst p{grid-column:1/-1;margin-top:8px;font-size:16px}.inst .row{grid-column:1/-1;margin-top:12px}.inst b{white-space:nowrap}
+}
 </style>
 <div id="mais">
  <section class="wrap" style="padding-bottom:44px">
@@ -1536,7 +1573,7 @@ function hoje(){
  const p=pend().length,n=novas().length,b=E.tr==='base',feito=E.dias.includes(dia());
  const m=p?`${p===1?'1 questão voltou':p+' questões voltaram'} para revisão. ${n?'O resto é novo.':''}`:n?(b?`${Math.min(5,n)} ${n===1?'questão nova':'questões novas'}, com miniaula antes.`:`${Math.min(5,n)} ${n===1?'questão nova':'questões novas'} do ENEM: ${[...new Set(novas().slice(0,5).map(q=>q.m))].join(', ').replace(/, ([^,]*)$/,' e $1')}.`):'Você já viu todas as questões do protótipo. Dá para repetir quando quiser.';
  app.innerHTML=`<section class="wrap painel ${b?'base':''}">${E.pl?cartaoH()+cartaoS():`<div class="card"><h1 tabindex="-1">${feito?'Você já estudou hoje':'Seu estudo de hoje'}</h1><p style="margin:14px 0 20px">${m}</p><button class="go" data-a="ini">${feito?'Estudar mais um pouco':'Começar'}</button>${b?'':`<details style="margin-top:20px"><summary>Como o site escolhe</summary><p>Primeiro vem o que está na hora de rever. Depois entram as novas, começando pela área em que você mais erra.</p><p style="margin-top:8px">Cada área começa nas médias. Acertou 4 das últimas 5, ela passa para as difíceis. Errou 3 difíceis seguidas, volta um degrau.</p><p style="margin:8px 0 14px">O nível de cada questão é uma estimativa nossa.</p></details>`}</div>${cartaoS()}<div class="card pz"><h3>Tem um curso em mente?</h3><p style="margin:8px 0 14px">Responda três perguntas e receba a semana pronta. Se ainda não sabe, também funciona.</p><button class="alt" data-v="plano">Montar minha semana</button></div>`}
- ${b||E.li?'':`<div class="card"><h3>Qual língua você vai fazer no ENEM?</h3><p style="margin:8px 0 14px">São 5 questões. O site inclui a que você escolher.</p><div class="row"><button class="alt" data-li="en">Inglês</button><button class="alt" data-li="es">Espanhol</button></div></div>`}</section>`;
+ ${b||E.li?'':`<div class="card"><h3>Qual língua você vai fazer no ENEM?</h3><p style="margin:8px 0 14px">São 5 questões. O site inclui a que você escolher.</p><div class="row"><button class="alt" data-li="en">Inglês</button><button class="alt" data-li="es">Espanhol</button></div></div>`}${convite()}</section>`;
 }
 function progresso(){
  const rv=revisao(),sv=`<p style="font-size:16px;margin-top:26px">${GRV?'Seu progresso fica salvo neste aparelho e neste navegador. Em outro celular, você começa do zero. Para apagar, toque em Recomeçar.':'Este navegador não está deixando salvar. Se você fechar a página, o progresso se perde.'}</p>`;
@@ -1745,15 +1782,28 @@ function busca(v){
 let tR;document.addEventListener('input',e=>{if(e.target.id==='bus')return busca(e.target.value);if(e.target.id==='plc'){PL.n=e.target.value;PL.g=achaG(PL.n);$('#plg').innerHTML=plG();$('#plns').setAttribute('aria-pressed',false);plB();return}if(e.target.id==='rtx'){const r=rd();r.x=e.target.value;$('#rct').textContent=contaR();clearTimeout(tR);tR=setTimeout(salva,400);return}if(e.target.id==='gab'){C.g=letras(e.target.value);gC();$('#gct').textContent=C.g.length+' de 45 letras'}});
 document.addEventListener('change',e=>{const ds=e.target.dataset||{};if(e.target.id==='plgs'){PL.g=e.target.value;plB();return}if(e.target.id==='rtema'){const r=rd();r.t=+e.target.value;clR=null;clE='';salva();pintaR();$('#rtema').focus({preventScroll:true});return}if(ds.rc||ds.rp){const r=rd();ds.rc?r.c[+ds.rc]=+e.target.value:r.p[+ds.rp]=+e.target.checked;salva();const v=nota(r);v.forEach((x,i)=>$('#rv'+i).textContent=i<4&&r.c[i]==null?'':x);$('#rtot').textContent=v.reduce((a,b)=>a+b,0);$('#rtx2').textContent=r.c.every(x=>x!=null)?'de 1.000, na sua avaliação':'Marque as quatro primeiras para fechar a nota';$('#rdic').innerHTML=dicR(r);return}const ff=e.target.dataset?.f;if(ff){F[ff]=e.target.value;return}if(e.target.id==='pano'){PV.ano=e.target.value;const y=scrollY;provas();scrollTo(0,y);$('#pano').focus({preventScroll:true});return}const k=e.target.dataset?.e;if(k!=null){if(e.target.value==='')delete C.mt[k];else C.mt[k]=+e.target.value;gC();const y=scrollY;provas();scrollTo(0,y);$('#e'+k)?.focus({preventScroll:true})}});
 const V={hoje,aulas,provas,progresso,faculdade,redacao,plano}, LIVRE=['faculdade'];
-function topo(){$('#marca span').textContent=E.tr?'Início':'Passei e Não Paguei';$('#zera').hidden=!E.tr&&!E.dg.length;const t=$('#troca');t.hidden=!E.tr;if(E.tr)t.textContent=E.tr==='base'?'Ver Prova':'Ver Base'}
-function nav(v){document.body.classList.toggle('claro',!['inicio','hoje','faculdade'].includes(v));$('#nav').hidden=!E.tr||!v||v==='inicio'||v==='faculdade';document.querySelectorAll('#nav button').forEach(b=>b.dataset.v===(v==='redacao'?'aulas':v==='plano'?'hoje':v)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+function topo(){const q=E.tr&&sequencia(),c=$('#chf');c.hidden=!E.tr;if(q){c.innerHTML=flama(q.n&&(q.hoje||!q.vale),q.n).replace(' on"','"')+q.n;c.setAttribute('aria-label',plural(q.n)+' de sequência')}$('#marca span').textContent=E.tr?'Início':'Passei e Não Paguei';$('#zera').hidden=!E.tr&&!E.dg.length;const t=$('#troca');t.hidden=!E.tr;if(E.tr)t.textContent=E.tr==='base'?'Ver Prova':'Ver Base'}
+function nav(v){document.body.dataset.t=v||'sess';if(v!=='hoje'&&v!=='inicio')prendeV();corBarra();document.body.classList.toggle('claro',!['inicio','hoje','faculdade'].includes(v));$('#nav').hidden=!E.tr||!v||v==='inicio'||v==='faculdade';document.querySelectorAll('#nav button').forEach(b=>b.dataset.v===(v==='redacao'?'aulas':v==='plano'?'hoje':v)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 function tela(v,foco=true){
  S=G=L=null;clearInterval(tk);if(v==='trilha'||v==='revisao')v='progresso';if(!V[v]||(!E.tr&&!LIVRE.includes(v)))v='inicio';
  $('#mais').hidden=v!=='inicio';topo();
  if(v==='inicio'){app.replaceChildren(INI);diag()}else V[v]();
- nav(v);if(location.hash.slice(1)!==v&&(location.hash||v!=='inicio'))history.replaceState(null,'','#'+v);
+ nav(v);if(location.hash.slice(1)!==v&&(location.hash||v!=='inicio'))history.replaceState(history.state,'','#'+v);
  if(foco){scrollTo(0,0);$('main h1')?.focus({preventScroll:true})}
 }
+/* no celular, o botão voltar do aparelho sai da questão ou da aba em vez de fechar o site */
+const cel=()=>matchMedia('(max-width:700px)').matches, noApp=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+function prendeV(){if(cel()&&!history.state?.g)try{history.pushState({g:1},'',location.href)}catch{}}
+addEventListener('popstate',()=>{if(!cel()||!E.tr||history.state?.g)return;const t=document.body.dataset.t;if(t==='hoje'||t==='inicio')return;cala();
+ if(L&&G){S=G;G=L=null;return sessao(true)}
+ tela(L&&!L.hj?'aulas':'hoje')});
+const corBarra=()=>{const m=$('meta[name=theme-color]');if(m)m.content=cel()&&document.body.dataset.t==='sess'?'#ffffff':'#ffd01f'};
+/* convite para instalar: só no site no ar, que tem o manifesto */
+let pedeI=null;const podeI=()=>{try{return!!$('link[rel=manifest]')&&cel()&&!noApp()&&localStorage.getItem('pnp-inst')!=='nao'}catch{return false}};
+const iOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+const convite=()=>!podeI()?'':`<div class="card inst" id="inst"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#ffd01f"/><circle cx="32" cy="32" r="18" fill="none" stroke="#1b1608" stroke-width="5"/><circle cx="32" cy="32" r="10" fill="#1b1608"/></svg><h3>Deixe na tela do seu celular</h3><p>${pedeI?'Abre direto, em tela cheia, como um aplicativo. É de graça e quase não ocupa espaço.':iOS?'No Safari, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.':'Abra o menu <b>⋮</b> do navegador e toque em <b>Adicionar à tela inicial</b>.'}</p><div class="row">${pedeI?'<button class="go" data-a="insta">Instalar</button>':''}<button class="alt" data-a="ninst">Agora não</button></div></div>`;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedeI=e;const c=$('#inst');if(c)c.outerHTML=convite()});
+addEventListener('appinstalled',()=>{pedeI=null;$('#inst')?.remove();aviso('Pronto. O ícone já está na sua tela.')});
 let tZ;const escolhe=t=>{E.tr=t;salva();$('#mais').hidden=true;topo();tela('hoje')};
 document.addEventListener('click',ev=>{
  const x=ev.target.closest('button');if(!x||x.disabled)return;const d=x.dataset;
@@ -1779,13 +1829,14 @@ document.addEventListener('click',ev=>{
   if(!S){E.dg.push(i);salva();diag();return}
   if(E.tr==='base')return responde(i);
   S.st.sel=i;sessao();return $(`[data-o="${i}"]`)?.focus({preventScroll:true})}
- const A={plok(){E.pl={n:PL.g==='ns'?'':PL.n.trim().slice(0,60),g:PL.g,d:[...PL.d].sort(),m:PL.m};PL=null;salva();aviso('Sua semana está pronta.');tela('hoje')},rfiz(){marca('r');tela('hoje')},rcor(){const r=rd();if(nPal(r.x)<20)return aviso('Escreva pelo menos um parágrafo antes de conferir.');r.f=1;if(E.pl&&nl(r.x)>3)marca('r');salva();redacao();$('#rconf').scrollIntoView({block:'start'});$('#rconf h2').focus({preventScroll:true})},rcop(){copiaR()},rcl(){pedeCl()},rpara(){clP?.abort()},rguarda(){const r=rd();if(r.c.some(x=>x==null))return aviso('Marque as quatro primeiras competências.');guarda(nota(r).reduce((a,b)=>a+b,0),0);aviso('Nota guardada.');pintaR()},livre(){monta(false,true)},pvolta(){const y=C.y;tela('provas');scrollTo(0,y)},pcomeca(){C={ano:PV.ano,a:PV.a,t0:Date.now(),r:Array(45).fill(''),g:'',mt:{}};gC();tela('provas')},pauto(){C.li=$('#ling')?.value||String(C.a);C.g=GABS[C.ano][C.li];C.fim=true;C.t1=Date.now();gC();tela('provas')},pman(){C.man=1;gC();tela('provas')},pcorrige(){if((C.g||'').length<45)return aviso('Faltam '+(45-(C.g||'').length)+' letras do gabarito.');C.fim=true;C.t1=Date.now();gC();tela('provas')},psai(){C=null;gC();tela('provas')},seg(){L.i++;aula()},ant(){L.i--;aula()},fecha(){if(L&&L.i===pegaA(L.id).p.length-1){(E.au=E.au||{})[L.id]=1;if(E.lp)delete E.lp[L.id];marca('a',L.id);hjv=L.hj}else hjv=0;L=null;if(G){S=G;G=null;return sessao()}tela(hjv?'hoje':'aulas')},refaz(){E.dg=[];salva();diag()},ini(){$('#mais').hidden=true;monta()},mais(){monta()},rev(){monta(true)},sai(){tela('hoje')},aula(){S.st.ver=false;sessao(true)},ver(){S.st.ver=true;sessao()},
+ const A={async insta(){const p=pedeI;pedeI=null;await p?.prompt();$('#inst')?.remove()},ninst(){try{localStorage.setItem('pnp-inst','nao')}catch{}$('#inst')?.remove()},plok(){E.pl={n:PL.g==='ns'?'':PL.n.trim().slice(0,60),g:PL.g,d:[...PL.d].sort(),m:PL.m};PL=null;salva();aviso('Sua semana está pronta.');tela('hoje')},rfiz(){marca('r');tela('hoje')},rcor(){const r=rd();if(nPal(r.x)<20)return aviso('Escreva pelo menos um parágrafo antes de conferir.');r.f=1;if(E.pl&&nl(r.x)>3)marca('r');salva();redacao();$('#rconf').scrollIntoView({block:'start'});$('#rconf h2').focus({preventScroll:true})},rcop(){copiaR()},rcl(){pedeCl()},rpara(){clP?.abort()},rguarda(){const r=rd();if(r.c.some(x=>x==null))return aviso('Marque as quatro primeiras competências.');guarda(nota(r).reduce((a,b)=>a+b,0),0);aviso('Nota guardada.');pintaR()},livre(){monta(false,true)},pvolta(){const y=C.y;tela('provas');scrollTo(0,y)},pcomeca(){C={ano:PV.ano,a:PV.a,t0:Date.now(),r:Array(45).fill(''),g:'',mt:{}};gC();tela('provas')},pauto(){C.li=$('#ling')?.value||String(C.a);C.g=GABS[C.ano][C.li];C.fim=true;C.t1=Date.now();gC();tela('provas')},pman(){C.man=1;gC();tela('provas')},pcorrige(){if((C.g||'').length<45)return aviso('Faltam '+(45-(C.g||'').length)+' letras do gabarito.');C.fim=true;C.t1=Date.now();gC();tela('provas')},psai(){C=null;gC();tela('provas')},seg(){L.i++;aula()},ant(){L.i--;aula()},fecha(){if(L&&L.i===pegaA(L.id).p.length-1){(E.au=E.au||{})[L.id]=1;if(E.lp)delete E.lp[L.id];marca('a',L.id);hjv=L.hj}else hjv=0;L=null;if(G){S=G;G=null;return sessao()}tela(hjv?'hoje':'aulas')},refaz(){E.dg=[];salva();diag()},ini(){$('#mais').hidden=true;monta()},mais(){monta()},rev(){monta(true)},sai(){tela('hoje')},aula(){S.st.ver=false;sessao(true)},ver(){S.st.ver=true;sessao()},
   sei(){responde(S.st.sel)},chute(){responde(S.st.sel,true)},prox(){S.i++;S.st={};sessao(true)}};
  A[d.a]?.();
 });
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='inicio'||V[h]){cala();tela(h)}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if((h==='inicio'||V[h])&&h!==document.body.dataset.t){cala();tela(h)}});
 const boot=d=>{if(d?.E)E=Object.assign(E,d.E);const h=location.hash.slice(1);tela(h||(E.tr?'hoje':'inicio'),false);if(d?.S&&E.tr){S=d.S;$('#mais').hidden=true;sessao()}};
 boot();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>
